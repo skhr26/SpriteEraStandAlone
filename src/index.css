@@ -266,19 +266,19 @@ body.dark-mode .app-icon-link:hover {
   align-items: center;
   gap: 15px;
   font-family: var(--hdr-font-latin);
-  font-size: var(--hdr-size-date);
+  font-size: 16px;
   font-weight: 700;
   color: var(--hdr-text);
   white-space: nowrap;
 }
 
 .dt-date {
-  font-family: var(--hdr-font-latin);
+  font-family: 16px;
   font-weight: 700;
 }
 
 .dt-time {
-  font-family: var(--hdr-font-latin);
+  font-family: 16px;
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -301,7 +301,7 @@ body.dark-mode .topbar-divider {
 
 .topbar-epaper-link {
   font-family: var(--hdr-font);
-  font-size: var(--hdr-size-epaper);
+  font-size: 18px;
   font-weight: 700;
   line-height: 1;
   color: var(--hdr-text);
@@ -310,6 +310,28 @@ body.dark-mode .topbar-divider {
 
 .topbar-epaper-link:hover {
   color: var(--hdr-hover);
+}
+
+.article-featured-img-wrap a {
+  position: relative;
+  display: block;
+}
+
+.article-featured-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.video-play-icon {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 48px;
+  text-shadow: 0 2px 8px #000;
 }
 
 /* Center logo */
@@ -354,8 +376,8 @@ body.dark-mode .custom-navbharat-logo {
 
 .custom-signin-link {
   font-family: var(--hdr-font);
-  font-size: var(--hdr-size-signin);
-  font-weight: 700;
+  font-size: 18px;
+  font-weight: 600;
   line-height: 1;
   color: var(--hdr-text);
   white-space: nowrap;
@@ -881,6 +903,7 @@ body.dark-mode .ticker-pipe {
 }
 
 @media (max-width: 767px) {
+
   .breaking-ticker-wrapper,
   .breaking-ticker-full-width {
     padding: 2px 0;
@@ -1034,8 +1057,8 @@ body.dark-mode .lead-section-wrapper {
 .hero-clean-title {
   margin: 0 0 8px;
   font-family: var(--lead-font);
-  font-size: 25px;
-  font-weight: 800;
+  font-size: 16px;
+  font-weight: 700;
   line-height: 1.34;
   color: var(--text-heading);
   display: -webkit-box;
@@ -1118,8 +1141,8 @@ body.dark-mode .lead-section-wrapper {
 .clean-story-title {
   margin: 0 0 6px;
   font-family: var(--lead-font);
-  font-size: 20.5px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 600;
   line-height: 1.35;
   color: var(--text-heading);
   display: -webkit-box;
@@ -1399,7 +1422,7 @@ body.dark-mode .mahtari-ad-banner-box {
 }
 
 .card-v-title {
-  font-size: 20.5px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.38;
   color: var(--text-heading);
@@ -1576,7 +1599,7 @@ body.dark-mode .ws-pill-more-btn:hover {
   max-width: 100%;
   height: auto;
   border-radius: 4px;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }
 
 /* ── Web Stories Dedicated Listing Page Grid (center-container) ── */
@@ -1848,7 +1871,7 @@ body.dark-mode .trio-more-pill {
 
 .trio-story-title {
   font-family: 'Mukta', 'Noto Sans Devanagari', 'Mangal', sans-serif;
-  font-size: 18px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.4;
   color: var(--text-heading);
@@ -2258,8 +2281,8 @@ body.dark-mode .tab-active-arrow {
 
 .dharm-title {
   font-family: 'Mukta', 'Noto Sans Devanagari', 'Mangal', sans-serif;
-  font-size: 19px;
-  font-weight: 750;
+  font-size: 16px;
+  font-weight: 550;
   line-height: 1.4;
   color: var(--text-heading);
   margin-bottom: 4px;
@@ -2590,7 +2613,7 @@ body.dark-mode .video-section-grey-wrap {
 
 .ent-card-title {
   font-family: 'Mukta', 'Noto Sans Devanagari', 'Mangal', sans-serif;
-  font-size: 19px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.4;
   color: var(--text-heading);
@@ -2693,8 +2716,8 @@ body.dark-mode .video-section-grey-wrap {
 
 .career-title {
   font-family: 'Mukta', 'Noto Sans Devanagari', 'Mangal', sans-serif;
-  font-size: 19px;
-  font-weight: 750;
+  font-size: 15px;
+  font-weight: 600;
   line-height: 1.4;
   color: var(--text-heading);
   margin-bottom: 4px;
@@ -3182,12 +3205,12 @@ body.dark-mode .footer-big-logo {
   }
 
   .section-title {
-    font-size: 24px;
-    font-weight: 800;
+    font-size: 18px;
+    font-weight: 600;
   }
 
   .section-title-bold {
-    font-size: 24px;
+    font-size: 18px;
     font-weight: 800;
   }
 
@@ -3529,7 +3552,7 @@ body.dark-mode .taza-side-ad-box {
 
 .taza-headline {
   font-family: inherit;
-  font-size: 20.5px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.38;
   color: var(--text-heading);
@@ -4006,7 +4029,7 @@ body.dark-mode .taza-bottom-divider {
 .playing-xi-title {
   margin: 0 0 17px;
   color: var(--text-heading, var(--article-ink));
-  font-size: 21px;
+  font-size: 15px;
   line-height: 1.35;
 }
 
@@ -4500,10 +4523,62 @@ body.dark-mode .ws-page-wrapper .divider {
   .ws-page-wrapper .stories {
     grid-template-columns: repeat(2, 1fr);
   }
+
   .ws-page-wrapper .section-title {
     font-size: 28px;
   }
+
   .ws-page-wrapper .story .cap {
     font-size: 13px;
+  }
+}
+
+/* ========================================================================== 
+   Homepage sizing calibration against navbharatlive.com
+   The live narrow layout uses wide 16:9 story thumbnails and ~18px headlines.
+   Keep the desktop lead layout above intact; apply the measured row sizing
+   only where the reference switches to its compact, single-column feed.
+   ========================================================================== */
+@media (max-width: 767px) {
+  .center-container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .clean-compact-story {
+    gap: 12px;
+    padding: 12px 0 10px;
+  }
+
+  .clean-thumb {
+    width: 37.3%;
+    min-width: 37.3%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 4px;
+  }
+
+  .clean-story-title {
+    margin-bottom: 6px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .hero-clean-title {
+    font-size: 22px;
+    line-height: 1.3;
+  }
+
+  .section-title,
+  .section-title-bold {
+    font-size: 26px;
+    line-height: 1.25;
+  }
+
+  .card-v-title,
+  .card-title {
+    font-size: 18px;
+    line-height: 1.35;
   }
 }

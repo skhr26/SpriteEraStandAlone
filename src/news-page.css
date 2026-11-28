@@ -367,7 +367,7 @@
 .playing-xi-title {
     margin: 0 0 17px;
     color: var(--text-heading, var(--article-ink));
-    font-size: 21px;
+    font-size: 15px;
     line-height: 1.35;
 }
 

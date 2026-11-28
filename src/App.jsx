@@ -11,6 +11,7 @@ import AurpadhoWebStoriesPage from './pages/AurpadhoWebStoriesPage';
 import WebStoryViewerPage from './pages/WebStoryViewerPage';
 import CricketArticlePage from './pages/CricketArticlePage';
 import { pathToCategory } from './data/routeMap';
+import Videodetail from './pages/VideoDetail';
 
 function ScrollToTop() {
   const { pathname, search } = useLocation();
@@ -41,17 +42,17 @@ export default function App() {
     return localStorage.getItem('navbharat_theme') === 'dark';
   });
 
-  const isWebStoriesListing = location.pathname === '/ampstories/web-stories' || 
-                              location.pathname === '/web-stories' || 
-                              location.pathname === '/webstories' || 
-                              location.pathname === '/aurpadho-webstories' ||
-                              location.pathname === '/aurpadhowebstories';
+  const isWebStoriesListing = location.pathname === '/ampstories/web-stories' ||
+    location.pathname === '/web-stories' ||
+    location.pathname === '/webstories' ||
+    location.pathname === '/aurpadho-webstories' ||
+    location.pathname === '/aurpadhowebstories';
 
   const isStoryPlayer = !isWebStoriesListing && (
     location.pathname.startsWith('/ampstories/web-stories/') ||
     (location.pathname.startsWith('/ampstories/') && location.pathname !== '/ampstories/web-stories') ||
-    location.pathname.startsWith('/web-story') || 
-    location.pathname.startsWith('/webstory') || 
+    location.pathname.startsWith('/web-story') ||
+    location.pathname.startsWith('/webstory') ||
     location.pathname.includes('/player')
   );
 
@@ -99,7 +100,8 @@ export default function App() {
           <Route path="/video" element={<AurPadhoPage />} />
           <Route path="/videos" element={<AurPadhoPage />} />
           <Route path="/photo" element={<AurPadhoPage />} />
-          <Route path="/photos" element={<AurPadhoPage />} />
+          <Route path="/photos" element={<AurPadhoPage />} /><Route path="/videodetail" element={<Videodetail />} />
+          <Route path="/videodetail/:id" element={<Videodetail />} />
 
           {/* ── Official State & City Editions ── */}
           <Route path="/state/maharashtra" element={<AurPadhoPage />} />
@@ -114,7 +116,7 @@ export default function App() {
           <Route path="/chhattisgarh" element={<AurPadhoPage />} />
           <Route path="/delhi-ncr" element={<AurPadhoPage />} />
           <Route path="/bihar" element={<AurPadhoPage />} />
-          
+
           <Route path="/state/:stateSlug" element={<AurPadhoPage />} />
           <Route path="/state/:stateSlug/:citySlug" element={<StateRouteDispatcher />} />
 
