@@ -1,13 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { getRouteForCategory } from '../data/routeMap';
-import { 
-  XCircleIcon, 
-  YouTubeCircleIcon, 
-  FacebookCircleIcon, 
-  LinkedInCircleIcon, 
-  WhatsAppCircleIcon, 
-  InstagramCircleIcon, 
+import {
+  XCircleIcon,
+  YouTubeCircleIcon,
+  FacebookCircleIcon,
+  LinkedInCircleIcon,
+  WhatsAppCircleIcon,
+  InstagramCircleIcon,
   GoogleNewsCircleIcon,
   AppleIcon,
   GooglePlayIcon
@@ -31,11 +31,11 @@ export default function Footer() {
 
         {/* 2. Directory Grid: 6 Columns matching screenshot */}
         <div className="footer-directory-grid">
-          
+
           {/* Column 1: 'फॉलो करें' with 7 Circular Social Icons & App Store Badges */}
           <div className="footer-col follow-col">
             <h4 className="footer-col-heading">फॉलो करें</h4>
-            
+
             {/* 7 Social Circles */}
             <div className="footer-social-matrix">
               <div className="social-row">
@@ -56,7 +56,7 @@ export default function Footer() {
             {/* App Store & Google Play Download Buttons */}
             <div className="footer-store-buttons">
               <a href="#" className="store-pill-btn">
-                <AppleIcon size={18} />
+
                 <div className="store-btn-text">
                   <span className="store-sub">Download on the</span>
                   <span className="store-name">App Store</span>
@@ -83,7 +83,7 @@ export default function Footer() {
                   return (
                     <li key={lIdx}>
                       {link.external ? (
-                        <a 
+                        <a
                           href={link.href}
                           target="_blank"
                           rel="noopener noreferrer"
