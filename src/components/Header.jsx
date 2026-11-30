@@ -131,21 +131,10 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
         <div className="navbar-full-width custom-topbar-inner">
           {/* Left */}
           <div className="custom-topbar-left">
-            <div className="app-shortcuts">
-              <a href="#" className="app-icon-link" title="Download Android App" aria-label="Google Play">
-                <IoLogoGooglePlaystore size={20} />
-              </a>
-
-            </div>
-
             <div className="topbar-datetime">
               <span className="dt-date">{dateStr}</span>
               <span className="dt-time">{timeStr}</span>
             </div>
-
-            <span className="topbar-divider">|</span>
-
-
           </div>
 
           {/* Center: logo */}
