@@ -124,12 +124,6 @@ export default function Footer() {
               </React.Fragment>
             ))}
           </ul>
-
-          {/* Copyright & Powered By Credits */}
-          <div className="footer-copyright-row">
-            <span className="copyright-text">© Copyright Navbharat Live 2026 All rights reserved.</span>
-            <span className="powered-by-text">Powered by Quintype</span>
-          </div>
         </div>
 
       </div>

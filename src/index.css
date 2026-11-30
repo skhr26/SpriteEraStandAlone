@@ -3244,13 +3244,13 @@ body.dark-mode .footer-big-logo {
   filter: brightness(0) invert(1);
 }
 
-/* 2. Directory Grid: 6 Columns */
+/* 2. Directory Grid: 5 Columns */
 .footer-directory-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 24px;
   margin-bottom: 40px;
-  max-width: 1200px;
+  max-width: 1080px;
   margin-left: auto;
   margin-right: auto;
 }
@@ -3263,8 +3263,8 @@ body.dark-mode .footer-big-logo {
 
 @media (min-width: 1024px) {
   .footer-directory-grid {
-    grid-template-columns: 175px repeat(5, 1fr);
-    gap: 28px;
+    grid-template-columns: 185px repeat(4, 1fr);
+    gap: 32px;
   }
 }
 
