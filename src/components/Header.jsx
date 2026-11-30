@@ -1,44 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { ChevronDown, Search, Moon, Sun } from 'lucide-react';
-import { IoLogoGooglePlaystore } from 'react-icons/io5';
 import { BsThreeDots } from 'react-icons/bs';
-import {
-  FaApple,
-  FaYoutube,
-  FaFacebookF,
-  FaLinkedinIn,
-  FaWhatsapp,
-  FaInstagram,
-} from 'react-icons/fa';
-import { FaXTwitter } from 'react-icons/fa6';
-import { SiGooglenews } from 'react-icons/si';
 import { navCategories, moreMenuItems } from '../data/navigation';
 import { getRouteForCategory, getCategoryFromPath } from '../data/routeMap';
-
-const socials = [
-  { title: 'X (Twitter)', href: 'https://twitter.com', bg: '#000000', Icon: FaXTwitter, size: 15 },
-  { title: 'YouTube', href: 'https://youtube.com', bg: '#ff0000', Icon: FaYoutube, size: 18 },
-  { title: 'Facebook', href: 'https://facebook.com', bg: '#1877f2', Icon: FaFacebookF, size: 15 },
-  { title: 'LinkedIn', href: 'https://linkedin.com', bg: '#0a66c2', Icon: FaLinkedinIn, size: 15 },
-  { title: 'WhatsApp', href: 'https://whatsapp.com', bg: '#25d366', Icon: FaWhatsapp, size: 18 },
-  {
-    title: 'Instagram',
-    href: 'https://instagram.com',
-    bg: 'linear-gradient(135deg, #f58529 0%, #dd2a7b 50%, #8134af 100%)',
-    Icon: FaInstagram,
-    size: 17,
-  },
-  {
-    title: 'Google News',
-    href: 'https://news.google.com',
-    bg: '#e8f0fe',
-    Icon: SiGooglenews,
-    size: 16,
-    color: '#4285f4',
-    className: 'gnews',
-  },
-];
+import { socialMediaLinks } from '../data/social';
 
 export default function Header({ darkMode, setDarkMode, activePage, setActivePage, onNavigateToHome, onNavigateToLatest, onOpenDrawer }) {
   const location = useLocation();
@@ -64,7 +30,7 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
     if (dropdownTimeoutRef.current) clearTimeout(dropdownTimeoutRef.current);
     dropdownTimeoutRef.current = setTimeout(() => {
       setActiveDropdown(null);
-    }, 150);
+    }, 220);
   };
 
   useEffect(() => {
@@ -131,30 +97,10 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
         <div className="navbar-full-width custom-topbar-inner">
           {/* Left */}
           <div className="custom-topbar-left">
-            <div className="app-shortcuts">
-              <a href="#" className="app-icon-link" title="Download Android App" aria-label="Google Play">
-                <IoLogoGooglePlaystore size={20} />
-              </a>
-              <a href="#" className="app-icon-link" title="Download iOS App" aria-label="App Store">
-                <FaApple size={20} />
-              </a>
-            </div>
-
             <div className="topbar-datetime">
               <span className="dt-date">{dateStr}</span>
               <span className="dt-time">{timeStr}</span>
             </div>
-
-            <span className="topbar-divider">|</span>
-
-            <a
-              href="https://epaper.navbharatlive.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="topbar-epaper-link"
-            >
-              ई-पेपर
-            </a>
           </div>
 
           {/* Center: logo */}
@@ -175,10 +121,10 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
             </a>
 
             <div className="custom-social-circles">
-              {socials.map(({ title, href, bg, Icon, size, color, className }) => (
+              {socialMediaLinks.map(({ id, title, url, href, fallbackUrl, bg, Icon, size, color, className }) => (
                 <a
-                  key={title}
-                  href={href}
+                  key={id}
+                  href={url || href || fallbackUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   title={title}
@@ -186,7 +132,7 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
                   className={`soc-circle ${className || ''}`}
                   style={{ background: bg, color: color || '#fff' }}
                 >
-                  <Icon size={size} />
+                  {Icon && <Icon size={size} />}
                 </a>
               ))}
             </div>
@@ -221,6 +167,7 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
                   <Link 
                     to={targetTo} 
                     className={`custom-nav-link ${isItemActive ? 'active' : ''}`}
+                    onMouseEnter={() => handleMouseEnterItem(item.hasDropdown ? idx : null)}
                     onClick={() => setActiveDropdown(null)}
                   >
                     <span>{item.name}</span>
@@ -233,7 +180,6 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
                       onMouseEnter={() => {
                         if (dropdownTimeoutRef.current) clearTimeout(dropdownTimeoutRef.current);
                       }}
-                      onMouseLeave={handleMouseLeaveItem}
                     >
                       {item.subItems.map((sub, sIdx) => {
                         const isSubActive = !isHome && (currentCategory === sub.name || location.pathname === getRouteForCategory(sub.name));
@@ -267,6 +213,7 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
                 className={`custom-nav-link more-btn ${activeDropdown === 'more' ? 'active' : ''}`}
                 aria-label="More Categories"
                 title="अन्य श्रेणियां"
+                onMouseEnter={() => handleMouseEnterItem('more')}
                 onClick={(e) => {
                   e.stopPropagation();
                   setActiveDropdown(prev => prev === 'more' ? null : 'more');
@@ -281,7 +228,6 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
                   onMouseEnter={() => {
                     if (dropdownTimeoutRef.current) clearTimeout(dropdownTimeoutRef.current);
                   }}
-                  onMouseLeave={handleMouseLeaveItem}
                 >
                   {moreMenuItems.map((m, mIdx) => {
                     const isMoreActive = !isHome && currentCategory === m.name;

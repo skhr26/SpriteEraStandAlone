@@ -6,6 +6,62 @@
 
 export const webStorySlidesData = [
   {
+    id: "black-wedding-outfits-styling-ideas-rrs05",
+    slug: "black-wedding-outfits-styling-ideas-rrs05",
+    alias: "black-wedding-outfits",
+    canonicalUrl: "/ampstories/web-stories/black-wedding-outfits-styling-ideas-rrs05",
+    title: "Black Wedding Outfits: शादी में ब्लैक पहनना है तो इन तरीकों से बनाएं अपना लुक सबसे खास",
+    category: "फैशन",
+    author: "रीता राय सागर",
+    date: "29 नवंबर 2026",
+    slidesCount: 6,
+    coverImage: "/assets/ws-black-wedding.jpg",
+    slides: [
+      {
+        id: "bw-1",
+        image: "/assets/ws-black-wedding.jpg",
+        headline: "Black Wedding Outfits: शादी में ब्लैक पहनना है तो इन तरीकों से बनाएं अपना लुक सबसे खास",
+        author: "रीता राय सागर",
+        summary: "वेडिंग और कॉकटेल पार्टी में ब्लैक आउटफिट्स से पाएं सबसे एलिगेंट और रॉयल लुक।"
+      },
+      {
+        id: "bw-2",
+        image: "/assets/ws-bw-slide-1.jpg",
+        headline: "ब्लैक साड़ी और गोल्ड ज्वेलरी का रॉयल कॉम्बिनेशन",
+        author: "रीता राय सागर",
+        summary: "ब्लैक साड़ी के साथ गोल्ड ज्वेलरी का कॉम्बिनेशन हमेशा क्लासी लगता है। हैवी झुमके, चोकर या गोल्डन चूड़ियां पहनकर आप अपने लुक को रिच और ट्रेडिशनल टच दे सकती हैं।"
+      },
+      {
+        id: "bw-3",
+        image: "/assets/ws-bw-slide-2.jpg",
+        headline: "एम्ब्रॉयडर्ड ब्लैक अनारकली सूट",
+        author: "रीता राय सागर",
+        summary: "शादी में अनारकली पहनना पसंद है, तो ब्लैक कलर का एम्ब्रॉयडर्ड अनारकली सूट चुनें। इसके साथ हैवी दुपट्टा और ट्रेडिशनल इयररिंग्स पहनें।"
+      },
+      {
+        id: "bw-4",
+        image: "/assets/ws-bw-slide-3.jpg",
+        headline: "ब्लैक लहंगा और कॉन्ट्रास्ट ब्लाउज",
+        author: "रीता राय सागर",
+        summary: "ब्लैक लहंगे के साथ गोल्ड, सिल्वर या मरून कलर का एम्बेलिश्ड ब्लाउज पहनें। यह कॉन्ट्रास्ट आपके आउटफिट को खास बनाता है। इसके साथ स्टेटमेंट नेकलेस पहनें।"
+      },
+      {
+        id: "bw-5",
+        image: "/assets/ws-bw-slide-4.jpg",
+        headline: "मॉडर्न और ट्रेंडी ब्लैक शरारा सेट",
+        author: "रीता राय सागर",
+        summary: "अगर आप लहंगे से अलग कुछ पहनना चाहती हैं, तो ब्लैक शरारा सेट ट्राई करें। इसमें गोटा-पट्टी, मिरर वर्क या सीक्विन डिटेलिंग वाला कुर्ता चुनें। हल्का दुपट्टा लुक को बैलेंस रखेगा।"
+      },
+      {
+        id: "bw-6",
+        image: "/assets/ws-bw-slide-5.jpg",
+        headline: "सादा ब्लैक सूट के साथ हैवी दुपट्टा",
+        author: "रीता राय सागर",
+        summary: "सादा ब्लैक सूट के साथ बनारसी, फुलकारी या हैवी एम्ब्रॉयडरी वाला दुपट्टा कैरी करें। कंट्रास्ट दुपट्टा पूरे आउटफिट में रंगों का खूबसूरत मेल बनाता है।"
+      }
+    ]
+  },
+  {
     id: "work-is-underway-on-5-new-tata-suvs-nexon-to-the-safari-ev-arrive-by-2027-srs13",
     slug: "work-is-underway-on-5-new-tata-suvs-nexon-to-the-safari-ev-arrive-by-2027-srs13",
     alias: "tata-suv-2027",
@@ -310,6 +366,11 @@ export function getWebStoryById(storyId) {
 
   // If ID matches tata or auto or work-is-underway, return Tata story
   if (clean.includes('tata') || clean.includes('suv') || clean.includes('work-is-underway') || clean === 'ws-13') {
+    return webStorySlidesData.find(s => s.id.includes('tata')) || webStorySlidesData[1];
+  }
+
+  // If ID matches black or wedding outfits
+  if (clean.includes('black') || clean.includes('wedding-outfit')) {
     return webStorySlidesData[0];
   }
 

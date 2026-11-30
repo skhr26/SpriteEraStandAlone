@@ -19,47 +19,53 @@ export const stateNewsData = {
     cards: [
       {
         id: "mh-c1",
-        title: "छठ पर नागपुर रेलवे स्टेशन बना मिनी बिहार, गूंजते पारंपरिक गीत और भारी भीड़ के बीच कड़ी सुरक्षा",
-        author: "प्रमोद यादव",
-        time: "6 hours ago",
-        imageUrl: "/assets/rajya-nagpur.jpg"
+        title: "देवेंद्र फडणवीस बने भारत स्काउट्स एंड गाइड्स के 13वें राष्ट्रीय अध्यक्ष, 5 करोड़ सदस्य बनाने का लक्ष्य",
+        author: "अखिलेश तिवारी",
+        time: "4 hours ago",
+        imageUrl: "/assets/rajya-fadnavis.jpg",
+        url: "/maharashtra/mumbai/devendra-fadnavis-elected-national-president-of-bharat-scouts-and-guides-auk01"
       },
       {
         id: "mh-c2",
-        title: "मालाड में 21.13 करोड़ की ड्रग्स जब्त, मेकअप आर्टिस्ट के घर पर मिला कोकीन का भंडार, साथी समेत दो गिरफ्तार",
-        author: "रूपम सिंह",
-        time: "6 hours ago",
-        imageUrl: "/assets/rajya-malad.jpg"
+        title: "ठाणे: 11वां अंबरनाथ मराठी फिल्म महोत्सव 2026 के नामांकन घोषित, सर्वश्रेष्ठ फिल्म की दौड़ में तीन फिल्में",
+        author: "आलोक उमाकृष्ण",
+        time: "4 hours ago",
+        imageUrl: "/assets/rajya-ambernath.jpg",
+        url: "/maharashtra/thane/thane-ambernath-marathi-film-festival-2026-nominations-announced-auk01"
       },
       {
         id: "mh-c3",
-        title: "जलापूर्ति व्यवस्था को आधुनिक बनाने संभाजीनगर के महापौर जाएंगे दक्षिण कोरिया, विश्व बैंक उठाएगा दौरे का खर्च",
-        author: "आंचल लोखंडे",
-        time: "6 hours ago",
-        imageUrl: "/assets/rajya-korea.jpg"
+        title: "शेरसिंग डागौर का अधिकारियों को निर्देश, सफाई कर्मचारियों को आवास, स्वास्थ्य और सुरक्षा में मिले प्राथमिकता",
+        author: "मो. अनवारुल खान",
+        time: "4 hours ago",
+        imageUrl: "/assets/rajya-shersingh.jpg",
+        url: "/maharashtra/akola/akola-sanitation-workers-housing-health-social-security-benefit-mak01"
       },
       {
         id: "mh-c4",
-        title: "छत्रपति संभाजीनगर में CCTV अनिवार्यता पर व्यापारियों का विरोध, पुलिस आदेश स्थगित करने की मांग",
-        author: "आंचल लोखंडे",
-        time: "6 hours ago",
-        imageUrl: "/assets/rajya-cctv.jpg"
+        title: "शरद पवार को NDA जॉइन करने का खुला ऑफर! शिंदे गुट के बड़े नेता बोले- स्वागत है, सरकार को होगा फायदा",
+        author: "गोरक्ष पोपली",
+        time: "5 hours ago",
+        imageUrl: "/assets/rajya-pawar.jpg",
+        url: "/maharashtra/mumbai/sharad-pawar-nda-entry-shiv-sena-sanjay-nirupam-krishna-hegde-gsp26"
       }
     ],
     compact: [
       {
         id: "mh-s1",
-        title: "महाराष्ट्र में साइबर ठगी का बड़ा खुलासा, 8 महीने में 2,119 करोड़ रुपये की चपत; रोजाना 8.72 करोड़ की लूट",
-        author: "रूपम सिंह",
-        time: "6 hours ago",
-        imageUrl: "/assets/rajya-cyber.jpg"
+        title: "स्वामी विशोकानंद भारती महाराज ब्रह्मलीन, महानिर्वाणी और अटल अखाड़े में 16 दिन का शोक",
+        author: "रामबाबू चौबे",
+        time: "5 hours ago",
+        imageUrl: "/assets/rajya-swami.jpg",
+        url: "/maharashtra/nashik/swami-vishokanand-bharti-maharaj-passes-away-akhara-mourning-auk01"
       },
       {
         id: "mh-s2",
-        title: "छत्रपति संभाजीनगर में मंदिर ट्रस्ट की 41 एकड़ जमीन पर अवैध प्लॉटिंग का आरोप, सियासत गरमाई",
+        title: "अकोला में चाकू से वार कर आकाश गवई की हत्या, दो दिन में दूसरी वारदात से दहशत",
         author: "आंचल लोखंडे",
-        time: "6 hours ago",
-        imageUrl: "/assets/rajya-temple.jpg"
+        time: "5 hours ago",
+        imageUrl: "/assets/rajya-akola.jpg",
+        url: "/maharashtra/akola/akola-akash-gawai-murder-khandan-police-protest-asl01"
       }
     ]
   },

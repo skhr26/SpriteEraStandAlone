@@ -11,6 +11,7 @@ import AurpadhoWebStoriesPage from './pages/AurpadhoWebStoriesPage';
 import WebStoryViewerPage from './pages/WebStoryViewerPage';
 import CricketArticlePage from './pages/CricketArticlePage';
 import { pathToCategory } from './data/routeMap';
+import { getSocialUrl } from './data/social';
 import Videodetail from './pages/VideoDetail';
 
 function ScrollToTop() {
@@ -21,6 +22,25 @@ function ScrollToTop() {
   }, [pathname, search]);
 
   return null;
+}
+
+/**
+ * Dynamic Social Media Redirect Route (/social/:platform)
+ */
+function SocialRedirect() {
+  const { platform } = useParams();
+  useEffect(() => {
+    const url = getSocialUrl(platform);
+    if (url && url !== '#') {
+      window.location.replace(url);
+    }
+  }, [platform]);
+
+  return (
+    <div style={{ padding: '80px 20px', textAlign: 'center', minHeight: '50vh' }}>
+      <p style={{ fontSize: '18px', fontWeight: 600 }}>सोशल मीडिया पर रीडायरेक्ट किया जा रहा है...</p>
+    </div>
+  );
 }
 
 /**
@@ -144,6 +164,9 @@ export default function App() {
           <Route path="/aur-padho" element={<AurPadhoPage />} />
           <Route path="/aurpadho" element={<AurPadhoPage />} />
           <Route path="/taazakhabar" element={<AurPadhoPage />} />
+
+          {/* ── Dynamic Social Media Routing ── */}
+          <Route path="/social/:platform" element={<SocialRedirect />} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

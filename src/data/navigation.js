@@ -147,14 +147,6 @@ export const footerNavSections = [
       { name: "वीडियो", href: "#videos" },
       { name: "फोटो", href: "#photos" }
     ]
-  },
-  {
-    title: "Group Site",
-    links: [
-      { name: "ई-पेपर हिंदी", href: "https://epaper.navbharatlive.com/", external: true },
-      { name: "ई-पेपर मराठी", href: "https://epaper.navarashtra.com/", external: true },
-      { name: "मराठी समाचार", href: "https://navarashtra.com/", external: true }
-    ]
   }
 ];
 

@@ -11,15 +11,17 @@ export default function StateNews() {
     <section className="state-section-container" aria-label="राज्य विशेष समाचार">
       <div className="center-container">
         
-        {/* Section Header: Red Bar + Title on Left, 'और पढ़ें' on Right */}
-        <div className="state-main-header">
-          <h2 className="state-header-title">
-            <span className="state-red-bar">|</span>
-            <span>राज्य</span>
-          </h2>
+        {/* Section Header: Red Bar + Title on Left, Horizontal Line in Middle, 'और पढ़ें' on Right */}
+        <div className="section-header-divider-row">
+          <div className="section-title-wrap">
+            <span className="section-indicator"></span>
+            <h2 className="section-title">राज्य</h2>
+          </div>
+          <div className="header-h-line"></div>
           <Link 
             to={currentState ? getRouteForCategory(currentState.name) : '/state/maharashtra'} 
-            className="state-more-btn"
+            className="ws-pill-more-btn"
+            title="और पढ़ें"
           >
             और पढ़ें
           </Link>
@@ -39,8 +41,19 @@ export default function StateNews() {
                       className={`state-tab-button ${isActive ? 'active' : ''}`}
                       onClick={() => setActiveTab(state.id)}
                     >
-                      <span>{state.name}</span>
-                      {isActive && <span className="tab-active-arrow">▸</span>}
+                      <span className="state-tab-name">{state.name}</span>
+                      {isActive && (
+                        <svg 
+                          className="tab-active-arrow-svg" 
+                          width="9" 
+                          height="12" 
+                          viewBox="0 0 9 12" 
+                          fill="currentColor" 
+                          aria-hidden="true"
+                        >
+                          <path d="M0 0.5L9 6L0 11.5V0.5Z" />
+                        </svg>
+                      )}
                     </button>
                   </li>
                 );

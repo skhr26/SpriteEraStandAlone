@@ -1,17 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { getRouteForCategory } from '../data/routeMap';
-import { 
-  XCircleIcon, 
-  YouTubeCircleIcon, 
-  FacebookCircleIcon, 
-  LinkedInCircleIcon, 
-  WhatsAppCircleIcon, 
-  InstagramCircleIcon, 
-  GoogleNewsCircleIcon,
-  AppleIcon,
-  GooglePlayIcon
-} from './SocialIcons';
+import { socialMediaLinks } from '../data/social';
 import { footerNavSections, footerLegalLinks } from '../data/navigation';
 
 export default function Footer() {
@@ -19,60 +9,80 @@ export default function Footer() {
     <footer className="navbharat-site-footer" data-testid="footer">
       <div className="center-container">
 
-        {/* 0. Top Crisp Dark Divider Line (Matching user reference) */}
+        {/* 0. Top Crisp Dark Divider Line */}
         <div className="footer-top-divider"></div>
 
-        {/* 1. Centered Large Navbharat Logo (Matching media_1794729423429_1c7dc249.png) */}
+        {/* 1. Centered Large Navbharat Logo */}
         <div className="footer-brand-logo-wrap">
           <Link to="/" className="footer-brand-link" aria-label="Navbharat Home">
             <img src="/assets/logo.png" alt="नवभारत" className="footer-big-logo" />
           </Link>
         </div>
 
-        {/* 2. Directory Grid: 6 Columns matching screenshot */}
+        {/* 2. Directory Grid: 5 Columns (Follow Us + 4 Categories) */}
         <div className="footer-directory-grid">
           
-          {/* Column 1: 'फॉलो करें' with 7 Circular Social Icons & App Store Badges */}
+          {/* Column 1: 'फॉलो करें' with 7 Circular Social Icons from social.js */}
           <div className="footer-col follow-col">
             <h4 className="footer-col-heading">फॉलो करें</h4>
             
-            {/* 7 Social Circles */}
+            {/* 7 Social Circles mapped dynamically from social.js */}
             <div className="footer-social-matrix">
               <div className="social-row">
-                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" title="X"><XCircleIcon size={26} /></a>
-                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" title="YouTube"><YouTubeCircleIcon size={26} /></a>
-                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" title="Facebook"><FacebookCircleIcon size={26} /></a>
+                {socialMediaLinks.slice(0, 3).map((item) => {
+                  const IconComp = item.FooterIcon || item.Icon;
+                  return (
+                    <a 
+                      key={item.id} 
+                      href={item.url || item.href || item.fallbackUrl} 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      title={item.title || item.name}
+                      aria-label={item.title || item.name}
+                    >
+                      {IconComp && <IconComp size={26} />}
+                    </a>
+                  );
+                })}
               </div>
               <div className="social-row">
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" title="LinkedIn"><LinkedInCircleIcon size={26} /></a>
-                <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" title="WhatsApp"><WhatsAppCircleIcon size={26} /></a>
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" title="Instagram"><InstagramCircleIcon size={26} /></a>
+                {socialMediaLinks.slice(3, 6).map((item) => {
+                  const IconComp = item.FooterIcon || item.Icon;
+                  return (
+                    <a 
+                      key={item.id} 
+                      href={item.url || item.href || item.fallbackUrl} 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      title={item.title || item.name}
+                      aria-label={item.title || item.name}
+                    >
+                      {IconComp && <IconComp size={26} />}
+                    </a>
+                  );
+                })}
               </div>
               <div className="social-row">
-                <a href="https://news.google.com" target="_blank" rel="noopener noreferrer" title="Google News"><GoogleNewsCircleIcon size={26} /></a>
+                {socialMediaLinks.slice(6, 7).map((item) => {
+                  const IconComp = item.FooterIcon || item.Icon;
+                  return (
+                    <a 
+                      key={item.id} 
+                      href={item.url || item.href || item.fallbackUrl} 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      title={item.title || item.name}
+                      aria-label={item.title || item.name}
+                    >
+                      {IconComp && <IconComp size={26} />}
+                    </a>
+                  );
+                })}
               </div>
-            </div>
-
-            {/* App Store & Google Play Download Buttons */}
-            <div className="footer-store-buttons">
-              <a href="#" className="store-pill-btn">
-                <AppleIcon size={18} />
-                <div className="store-btn-text">
-                  <span className="store-sub">Download on the</span>
-                  <span className="store-name">App Store</span>
-                </div>
-              </a>
-              <a href="#" className="store-pill-btn">
-                <GooglePlayIcon size={16} />
-                <div className="store-btn-text">
-                  <span className="store-sub">GET IT ON</span>
-                  <span className="store-name">Google Play</span>
-                </div>
-              </a>
             </div>
           </div>
 
-          {/* Columns 2 to 6: Section, States, Maharashtra, More, Group Site */}
+          {/* Columns 2 to 5: Section, States, Maharashtra, More */}
           {footerNavSections.map((sec, idx) => (
             <div key={idx} className="footer-col">
               <h4 className="footer-col-heading">{sec.title}</h4>
@@ -104,7 +114,7 @@ export default function Footer() {
 
         </div>
 
-        {/* 5. Bottom Legal Links & Copyright Bar */}
+        {/* 5. Bottom Legal Links (Without Copyright & Quintype row) */}
         <div className="footer-legal-bar">
           <ul className="footer-legal-list">
             {footerLegalLinks.map((item, idx) => (
@@ -114,12 +124,6 @@ export default function Footer() {
               </React.Fragment>
             ))}
           </ul>
-
-          {/* Copyright & Powered By Credits */}
-          <div className="footer-copyright-row">
-            <span className="copyright-text">© Copyright Navbharat Live 2026 All rights reserved.</span>
-            <span className="powered-by-text">Powered by Quintype</span>
-          </div>
         </div>
 
       </div>

@@ -29,16 +29,6 @@ export default function MobileDrawer({ isOpen, onClose }) {
               </li>
             ))}
             <li className="drawer-menu-item">
-              <a 
-                href="https://epaper.navbharatlive.com/" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                onClick={onClose}
-              >
-                📰 ई-पेपर (E-Paper)
-              </a>
-            </li>
-            <li className="drawer-menu-item">
               <Link to="/viral" onClick={onClose}>
                 📹 वायरल (Viral)
               </Link>
