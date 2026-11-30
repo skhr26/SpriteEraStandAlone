@@ -14,6 +14,33 @@ import { pathToCategory } from './data/routeMap';
 import { getSocialUrl } from './data/social';
 import Videodetail from './pages/VideoDetail';
 
+const WEB_STORY_LISTING_PATHS = new Set([
+  '/ampstories/web-stories',
+  '/web-stories',
+  '/webstories',
+  '/aurpadho-webstories',
+  '/aurpadhowebstories',
+]);
+
+const WEB_STORY_PLAYER_PREFIXES = [
+  '/ampstories/',
+  '/web-story/',
+  '/webstory/',
+  '/web-stories/player/',
+  '/webstories/player/',
+  '/webstories/view/',
+];
+
+const WEB_STORY_PLAYER_ROUTES = [
+  '/ampstories/web-stories/:slug',
+  '/ampstories/:type/:slug',
+  '/web-story/:storyId',
+  '/webstory/:storyId',
+  '/web-stories/player/:storyId',
+  '/webstories/player/:storyId',
+  '/webstories/view/:storyId',
+];
+
 function ScrollToTop() {
   const { pathname, search } = useLocation();
 
@@ -22,6 +49,28 @@ function ScrollToTop() {
   }, [pathname, search]);
 
   return null;
+}
+
+const normalizePath = (pathname) => pathname.replace(/\/+$/, '') || '/';
+
+function isMappedCategoryPath(pathname) {
+  const path = normalizePath(pathname);
+  return Boolean(pathToCategory[path]);
+}
+
+function CategoryPathRoute() {
+  const { category } = useParams();
+  return isMappedCategoryPath(`/${category ?? ''}`)
+    ? <AurPadhoPage />
+    : <Navigate to="/" replace />;
+}
+
+function CategoryOrArticleRoute() {
+  const { category, slug } = useParams();
+  const routePath = `/${[category, slug].filter(Boolean).join('/')}`;
+  return isMappedCategoryPath(routePath)
+    ? <AurPadhoPage />
+    : <CricketArticlePage />;
 }
 
 /**
@@ -49,8 +98,8 @@ function SocialRedirect() {
  */
 function StateRouteDispatcher() {
   const { stateSlug, citySlug } = useParams();
-  const path = `/state/${stateSlug}/${citySlug}`;
-  if (pathToCategory[path] || pathToCategory['/' + citySlug]) {
+  const path = normalizePath(`/state/${stateSlug}/${citySlug}`);
+  if (pathToCategory[path] || pathToCategory[`/${citySlug}`]) {
     return <AurPadhoPage />;
   }
   return <CricketArticlePage />;
@@ -62,19 +111,10 @@ export default function App() {
     return localStorage.getItem('navbharat_theme') === 'dark';
   });
 
-  const isWebStoriesListing = location.pathname === '/ampstories/web-stories' ||
-    location.pathname === '/web-stories' ||
-    location.pathname === '/webstories' ||
-    location.pathname === '/aurpadho-webstories' ||
-    location.pathname === '/aurpadhowebstories';
-
-  const isStoryPlayer = !isWebStoriesListing && (
-    location.pathname.startsWith('/ampstories/web-stories/') ||
-    (location.pathname.startsWith('/ampstories/') && location.pathname !== '/ampstories/web-stories') ||
-    location.pathname.startsWith('/web-story') ||
-    location.pathname.startsWith('/webstory') ||
-    location.pathname.includes('/player')
-  );
+  const currentPath = normalizePath(location.pathname);
+  const isWebStoriesListing = WEB_STORY_LISTING_PATHS.has(currentPath);
+  const isStoryPlayer = !isWebStoriesListing &&
+    WEB_STORY_PLAYER_PREFIXES.some((prefix) => location.pathname.startsWith(prefix));
 
   useEffect(() => {
     document.body.classList.toggle('dark-mode', darkMode);
@@ -93,77 +133,32 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
 
-          {/* ── Official Navbharat Live Categories (Clean SEO URLs) ── */}
-          <Route path="/latest-news" element={<AurPadhoPage />} />
-          <Route path="/india" element={<AurPadhoPage />} />
-          <Route path="/world" element={<AurPadhoPage />} />
-          <Route path="/sports" element={<AurPadhoPage />} />
-          <Route path="/entertainment" element={<AurPadhoPage />} />
-          <Route path="/business" element={<AurPadhoPage />} />
-          <Route path="/lifestyle" element={<AurPadhoPage />} />
-          <Route path="/astro" element={<AurPadhoPage />} />
-          <Route path="/astro/aaj-ka-rashifal" element={<AurPadhoPage />} />
-          <Route path="/astro/daily-horoscope" element={<AurPadhoPage />} />
-          <Route path="/astro/saptahik-rashifal" element={<AurPadhoPage />} />
-          <Route path="/astro/weekly-horoscope" element={<AurPadhoPage />} />
-          <Route path="/astro/panchang" element={<AurPadhoPage />} />
-          <Route path="/astro/ank-jyotish" element={<AurPadhoPage />} />
-          <Route path="/astro/numerology" element={<AurPadhoPage />} />
-          <Route path="/rashifal" element={<AurPadhoPage />} />
-          <Route path="/panchang" element={<AurPadhoPage />} />
-          <Route path="/dharm" element={<AurPadhoPage />} />
-          <Route path="/viral" element={<AurPadhoPage />} />
-          <Route path="/career" element={<AurPadhoPage />} />
-          <Route path="/auto" element={<AurPadhoPage />} />
-          <Route path="/tech" element={<AurPadhoPage />} />
-          <Route path="/technology" element={<AurPadhoPage />} />
-          <Route path="/video" element={<AurPadhoPage />} />
-          <Route path="/videos" element={<AurPadhoPage />} />
-          <Route path="/photo" element={<AurPadhoPage />} />
-          <Route path="/photos" element={<AurPadhoPage />} /><Route path="/videodetail" element={<Videodetail />} />
-          <Route path="/videodetail/:id" element={<Videodetail />} />
-
-          {/* ── Official State & City Editions ── */}
-          <Route path="/state/maharashtra" element={<AurPadhoPage />} />
-          <Route path="/state/madhya-pradesh" element={<AurPadhoPage />} />
-          <Route path="/state/uttar-pradesh" element={<AurPadhoPage />} />
-          <Route path="/state/chhattisgarh" element={<AurPadhoPage />} />
-          <Route path="/state/delhi-ncr" element={<AurPadhoPage />} />
-          <Route path="/state/bihar" element={<AurPadhoPage />} />
-          <Route path="/maharashtra" element={<AurPadhoPage />} />
-          <Route path="/madhya-pradesh" element={<AurPadhoPage />} />
-          <Route path="/uttar-pradesh" element={<AurPadhoPage />} />
-          <Route path="/chhattisgarh" element={<AurPadhoPage />} />
-          <Route path="/delhi-ncr" element={<AurPadhoPage />} />
-          <Route path="/bihar" element={<AurPadhoPage />} />
-
-          <Route path="/state/:stateSlug" element={<AurPadhoPage />} />
-          <Route path="/state/:stateSlug/:citySlug" element={<StateRouteDispatcher />} />
-
-          {/* ── Web Stories (Listing & Full-Screen Player) ── */}
-          <Route path="/ampstories/web-stories" element={<AurpadhoWebStoriesPage />} />
-          <Route path="/ampstories/web-stories/:slug" element={<WebStoryViewerPage />} />
-          <Route path="/ampstories/:type/:slug" element={<WebStoryViewerPage />} />
-          <Route path="/web-stories" element={<AurpadhoWebStoriesPage />} />
-          <Route path="/webstories" element={<AurpadhoWebStoriesPage />} />
-          <Route path="/web-story/:storyId?" element={<WebStoryViewerPage />} />
-          <Route path="/webstory/:storyId?" element={<WebStoryViewerPage />} />
-          <Route path="/web-stories/player/:storyId?" element={<WebStoryViewerPage />} />
-          <Route path="/webstories/player/:storyId?" element={<WebStoryViewerPage />} />
-          <Route path="/aurpadho-webstories" element={<AurpadhoWebStoriesPage />} />
-          <Route path="/aurpadhowebstories" element={<AurpadhoWebStoriesPage />} />
-
-          {/* ── Official Quintype News Article Slugs (e.g. /sports/cricket/slug or /india/slug) ── */}
-          <Route path="/news" element={<CricketArticlePage />} />
-          <Route path="/news/:slug" element={<CricketArticlePage />} />
-          <Route path="/state/:stateSlug/:citySlug/:slug" element={<CricketArticlePage />} />
-          <Route path="/:category/:subSection/:slug" element={<CricketArticlePage />} />
-          <Route path="/:category/:slug" element={<CricketArticlePage />} />
-
-          {/* ── Backward Compatibility ── */}
           <Route path="/aur-padho" element={<AurPadhoPage />} />
           <Route path="/aurpadho" element={<AurPadhoPage />} />
           <Route path="/taazakhabar" element={<AurPadhoPage />} />
+
+
+          <Route path="/videodetail" element={<Videodetail />} />
+          <Route path="/videodetail/:id" element={<Videodetail />} />
+
+          <Route path="/ampstories/web-stories" element={<AurpadhoWebStoriesPage />} />
+          <Route path="/web-stories" element={<AurpadhoWebStoriesPage />} />
+          <Route path="/webstories" element={<AurpadhoWebStoriesPage />} />
+          <Route path="/aurpadho-webstories" element={<AurpadhoWebStoriesPage />} />
+          <Route path="/aurpadhowebstories" element={<AurpadhoWebStoriesPage />} />
+          {WEB_STORY_PLAYER_ROUTES.map((path) => (
+            <Route key={path} path={path} element={<WebStoryViewerPage />} />
+          ))}
+
+          <Route path="/state/:stateSlug" element={<AurPadhoPage />} />
+          <Route path="/state/:stateSlug/:citySlug" element={<StateRouteDispatcher />} />
+          <Route path="/state/:stateSlug/:citySlug/:slug" element={<CricketArticlePage />} />
+
+          <Route path="/news" element={<CricketArticlePage />} />
+          <Route path="/news/:slug" element={<CricketArticlePage />} />
+          <Route path="/:category/:subSection/:slug" element={<CricketArticlePage />} />
+          <Route path="/:category/:slug" element={<CategoryOrArticleRoute />} />
+          <Route path="/:category" element={<CategoryPathRoute />} />
 
           {/* ── Dynamic Social Media Routing ── */}
           <Route path="/social/:platform" element={<SocialRedirect />} />

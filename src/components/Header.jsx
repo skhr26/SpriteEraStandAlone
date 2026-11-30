@@ -97,17 +97,28 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
         <div className="navbar-full-width custom-topbar-inner">
           {/* Left */}
           <div className="custom-topbar-left">
+            <div className="app-shortcuts">
+              <a href="#" className="app-icon-link" title="Download Android App" aria-label="Google Play">
+                <IoLogoGooglePlaystore size={20} />
+              </a>
+
+            </div>
+
             <div className="topbar-datetime">
               <span className="dt-date">{dateStr}</span>
               <span className="dt-time">{timeStr}</span>
             </div>
+
+            <span className="topbar-divider">|</span>
+
+
           </div>
 
           {/* Center: logo */}
           <div className="custom-topbar-center">
-            <Link 
-              to="/" 
-              className="custom-logo-wrap" 
+            <Link
+              to="/"
+              className="custom-logo-wrap"
               aria-label="Navbharat Home"
             >
               <img src="/assets/logo.png" alt="नवभारत" className="custom-navbharat-logo" />
@@ -151,11 +162,11 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
               const isItemActive = isItemHome
                 ? isHome
                 : !isHome && (
-                    item.name === currentCategory ||
-                    (item.name === "ताजा खबर" && (currentCategory === "ताजा खबर" || currentCategory === "ताज़ा खबर")) ||
-                    (item.name === "एस्ट्रो" && (currentCategory === "एस्ट्रो" || location.pathname.startsWith('/astro') || location.pathname.includes('rashifal') || location.pathname.includes('panchang'))) ||
-                    (item.subItems && item.subItems.some(sub => sub.name === currentCategory || location.pathname === getRouteForCategory(sub.name)))
-                  );
+                  item.name === currentCategory ||
+                  (item.name === "ताजा खबर" && (currentCategory === "ताजा खबर" || currentCategory === "ताज़ा खबर")) ||
+                  (item.name === "एस्ट्रो" && (currentCategory === "एस्ट्रो" || location.pathname.startsWith('/astro') || location.pathname.includes('rashifal') || location.pathname.includes('panchang'))) ||
+                  (item.subItems && item.subItems.some(sub => sub.name === currentCategory || location.pathname === getRouteForCategory(sub.name)))
+                );
 
               return (
                 <li
@@ -164,8 +175,8 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
                   onMouseEnter={() => handleMouseEnterItem(item.hasDropdown ? idx : null)}
                   onMouseLeave={handleMouseLeaveItem}
                 >
-                  <Link 
-                    to={targetTo} 
+                  <Link
+                    to={targetTo}
                     className={`custom-nav-link ${isItemActive ? 'active' : ''}`}
                     onMouseEnter={() => handleMouseEnterItem(item.hasDropdown ? idx : null)}
                     onClick={() => setActiveDropdown(null)}
@@ -175,7 +186,7 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
                   </Link>
 
                   {item.hasDropdown && activeDropdown === idx && (
-                    <ul 
+                    <ul
                       className="custom-dropdown-menu"
                       onMouseEnter={() => {
                         if (dropdownTimeoutRef.current) clearTimeout(dropdownTimeoutRef.current);
@@ -186,7 +197,7 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
                         const subTarget = getRouteForCategory(sub.name);
                         return (
                           <li key={sIdx} className="dropdown-item">
-                            <Link 
+                            <Link
                               to={subTarget}
                               className={isSubActive ? 'active-sub' : ''}
                               onClick={() => setActiveDropdown(null)}
@@ -208,7 +219,7 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
               onMouseEnter={() => handleMouseEnterItem('more')}
               onMouseLeave={handleMouseLeaveItem}
             >
-              <button 
+              <button
                 type="button"
                 className={`custom-nav-link more-btn ${activeDropdown === 'more' ? 'active' : ''}`}
                 aria-label="More Categories"
@@ -223,7 +234,7 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
               </button>
 
               {activeDropdown === 'more' && (
-                <ul 
+                <ul
                   className="custom-dropdown-menu more-dropdown"
                   onMouseEnter={() => {
                     if (dropdownTimeoutRef.current) clearTimeout(dropdownTimeoutRef.current);
@@ -235,7 +246,7 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
 
                     return (
                       <li key={mIdx} className="dropdown-item">
-                        <Link 
+                        <Link
                           to={targetLink}
                           className={isMoreActive ? 'active-sub' : ''}
                           onClick={() => setActiveDropdown(null)}
@@ -250,7 +261,7 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
             </li>
 
             {/* Theme toggle */}
-            <li 
+            <li
               className="custom-nav-item theme-nav-item"
               onMouseEnter={() => handleMouseEnterItem(null)}
             >
@@ -267,7 +278,7 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
           </ul>
 
           {/* Search */}
-          <div 
+          <div
             className="custom-nav-search-wrap"
             onMouseEnter={() => handleMouseEnterItem(null)}
           >

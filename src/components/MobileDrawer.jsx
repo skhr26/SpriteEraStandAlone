@@ -7,8 +7,8 @@ import { getRouteForCategory } from '../data/routeMap';
 export default function MobileDrawer({ isOpen, onClose }) {
   return (
     <>
-      <div 
-        className={`mobile-drawer-overlay ${isOpen ? 'active' : ''}`} 
+      <div
+        className={`mobile-drawer-overlay ${isOpen ? 'active' : ''}`}
         onClick={onClose}
       />
       <div className={`mobile-drawer ${isOpen ? 'open' : ''}`}>
@@ -28,6 +28,9 @@ export default function MobileDrawer({ isOpen, onClose }) {
                 </Link>
               </li>
             ))}
+            <li className="drawer-menu-item">
+
+            </li>
             <li className="drawer-menu-item">
               <Link to="/viral" onClick={onClose}>
                 📹 वायरल (Viral)

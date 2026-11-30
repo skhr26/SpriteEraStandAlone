@@ -7,9 +7,9 @@ export const navCategories = [
   { name: "ताजा खबर", href: "#latest" },
   { name: "देश", href: "#india" },
   { name: "विदेश", href: "#world" },
-  { 
-    name: "महाराष्ट्र", 
-    href: "#maharashtra", 
+  {
+    name: "महाराष्ट्र",
+    href: "#maharashtra",
     hasDropdown: true,
     subItems: [
       { name: "मुंबई", href: "#mumbai" },
@@ -20,9 +20,9 @@ export const navCategories = [
       { name: "ठाणे", href: "#thane" }
     ]
   },
-  { 
-    name: "मध्य प्रदेश", 
-    href: "#madhya-pradesh", 
+  {
+    name: "मध्य प्रदेश",
+    href: "#madhya-pradesh",
     hasDropdown: true,
     subItems: [
       { name: "भोपाल", href: "#bhopal" },
@@ -32,9 +32,9 @@ export const navCategories = [
       { name: "उज्जैन", href: "#ujjain" }
     ]
   },
-  { 
-    name: "उत्तर प्रदेश", 
-    href: "#uttar-pradesh", 
+  {
+    name: "उत्तर प्रदेश",
+    href: "#uttar-pradesh",
     hasDropdown: true,
     subItems: [
       { name: "लखनऊ", href: "#lucknow" },
@@ -48,9 +48,9 @@ export const navCategories = [
   { name: "खेल", href: "#sports" },
   { name: "मनोरंजन", href: "#entertainment" },
   { name: "बिज़नेस", href: "#business" },
-  { 
-    name: "एस्ट्रो", 
-    href: "/astro", 
+  {
+    name: "एस्ट्रो",
+    href: "/astro",
     hasDropdown: true,
     subItems: [
       { name: "दैनिक राशिफल", href: "/astro/aaj-ka-rashifal" },
@@ -59,9 +59,9 @@ export const navCategories = [
       { name: "अंकज्योतिष", href: "/astro/ank-jyotish" }
     ]
   },
-  { 
-    name: "छत्तीसगढ़", 
-    href: "#chhattisgarh", 
+  {
+    name: "छत्तीसगढ़",
+    href: "#chhattisgarh",
     hasDropdown: true,
     subItems: [
       { name: "रायपुर", href: "#raipur" },
@@ -146,6 +146,13 @@ export const footerNavSections = [
       { name: "धर्म", href: "#dharm" },
       { name: "वीडियो", href: "#videos" },
       { name: "फोटो", href: "#photos" }
+    ]
+  },
+  {
+    title: "Group Site",
+    links: [
+
+      { name: "मराठी समाचार", href: "https://navarashtra.com/", external: true }
     ]
   }
 ];

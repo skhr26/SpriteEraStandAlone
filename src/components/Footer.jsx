@@ -2,6 +2,17 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { getRouteForCategory } from '../data/routeMap';
 import { socialMediaLinks } from '../data/social';
+import {
+  XCircleIcon,
+  YouTubeCircleIcon,
+  FacebookCircleIcon,
+  LinkedInCircleIcon,
+  WhatsAppCircleIcon,
+  InstagramCircleIcon,
+  GoogleNewsCircleIcon,
+  AppleIcon,
+  GooglePlayIcon
+} from './SocialIcons';
 import { footerNavSections, footerLegalLinks } from '../data/navigation';
 
 export default function Footer() {
@@ -27,6 +38,12 @@ export default function Footer() {
             <h4 className="footer-col-heading">फॉलो करें</h4>
             
             {/* 7 Social Circles mapped dynamically from social.js */}
+
+          {/* Column 1: 'फॉलो करें' with 7 Circular Social Icons & App Store Badges */}
+          <div className="footer-col follow-col">
+            <h4 className="footer-col-heading">फॉलो करें</h4>
+
+            {/* 7 Social Circles */}
             <div className="footer-social-matrix">
               <div className="social-row">
                 {socialMediaLinks.slice(0, 3).map((item) => {
@@ -80,6 +97,24 @@ export default function Footer() {
                 })}
               </div>
             </div>
+
+            {/* App Store & Google Play Download Buttons */}
+            <div className="footer-store-buttons">
+              <a href="#" className="store-pill-btn">
+
+                <div className="store-btn-text">
+                  <span className="store-sub">Download on the</span>
+                  <span className="store-name">App Store</span>
+                </div>
+              </a>
+              <a href="#" className="store-pill-btn">
+                <GooglePlayIcon size={16} />
+                <div className="store-btn-text">
+                  <span className="store-sub">GET IT ON</span>
+                  <span className="store-name">Google Play</span>
+                </div>
+              </a>
+            </div>
           </div>
 
           {/* Columns 2 to 5: Section, States, Maharashtra, More */}
@@ -93,7 +128,7 @@ export default function Footer() {
                   return (
                     <li key={lIdx}>
                       {link.external ? (
-                        <a 
+                        <a
                           href={link.href}
                           target="_blank"
                           rel="noopener noreferrer"
