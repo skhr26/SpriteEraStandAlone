@@ -572,10 +572,10 @@ body.dark-mode .custom-bottom-navbar.is-sticky {
 .custom-dropdown-menu::before {
   content: '';
   position: absolute;
-  top: -14px;
-  left: -12px;
-  right: -12px;
-  height: 14px;
+  top: -8px;
+  left: -8px;
+  right: -8px;
+  height: 8px;
 }
 
 @keyframes dropdownFade {

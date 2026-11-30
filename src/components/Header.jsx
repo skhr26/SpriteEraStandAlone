@@ -57,14 +57,18 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
 
   const handleMouseEnterItem = (val) => {
     if (dropdownTimeoutRef.current) clearTimeout(dropdownTimeoutRef.current);
-    setActiveDropdown(val);
+    if (val !== null && val !== undefined) {
+      setActiveDropdown(val);
+    } else {
+      setActiveDropdown(null);
+    }
   };
 
   const handleMouseLeaveItem = () => {
     if (dropdownTimeoutRef.current) clearTimeout(dropdownTimeoutRef.current);
     dropdownTimeoutRef.current = setTimeout(() => {
       setActiveDropdown(null);
-    }, 150);
+    }, 250);
   };
 
   useEffect(() => {
@@ -196,11 +200,12 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
                   key={idx}
                   className={`custom-nav-item ${item.hasDropdown ? 'has-dropdown' : ''}`}
                   onMouseEnter={() => handleMouseEnterItem(item.hasDropdown ? idx : null)}
-                  onMouseLeave={handleMouseLeaveItem}
+                  onMouseLeave={item.hasDropdown ? handleMouseLeaveItem : undefined}
                 >
                   <Link
                     to={targetTo}
                     className={`custom-nav-link ${isItemActive ? 'active' : ''}`}
+                    onMouseEnter={() => handleMouseEnterItem(item.hasDropdown ? idx : null)}
                     onClick={() => setActiveDropdown(null)}
                   >
                     <span>{item.name}</span>
@@ -247,6 +252,7 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
                 className={`custom-nav-link more-btn ${activeDropdown === 'more' ? 'active' : ''}`}
                 aria-label="More Categories"
                 title="अन्य श्रेणियां"
+                onMouseEnter={() => handleMouseEnterItem('more')}
                 onClick={(e) => {
                   e.stopPropagation();
                   setActiveDropdown(prev => prev === 'more' ? null : 'more');
