@@ -13,6 +13,7 @@ import { IoMdArrowForward } from 'react-icons/io';
 import { MdSportsCricket } from 'react-icons/md';
 import { cricketArticleData, relatedArticles } from '../data/cricketArticle';
 import { viralStories } from '../data/viral';
+import { videoData } from '../data/videos';
 import { useState } from 'react';
 
 function ShareButtons({ className = '' }) {
@@ -47,31 +48,31 @@ export default function Videodetail() {
     const baseArticle = cricketArticleData;
     const [isPlaying, setIsPlaying] = useState(false);
 
-    // Viral card se aaya ho to us story ka data use karo
-    const story = id
-        ? viralStories.find((s) => String(s.id) === String(id))
-        : null;
+    // Look up either from viralStories or videoData
+    const viralItem = id ? viralStories.find((s) => String(s.id) === String(id)) : null;
+    const videoItem = id ? videoData.find((v) => String(v.id) === String(id) || String(v.slug) === String(id)) : null;
+    const story = viralItem || videoItem;
 
     const article = story
         ? {
             ...baseArticle,
-            headline: story.headline,
+            headline: story.headline || story.title || baseArticle.headline,
             subHeadline: story.subHeadline || '',
             author: story.author || baseArticle.author,
-            publishDate: story.date || baseArticle.publishDate,
+            publishDate: story.date || story.time || baseArticle.publishDate,
             publishTime: story.time || baseArticle.publishTime,
             featuredImage: story.imageUrl || baseArticle.featuredImage,
             featuredVideo: story.videoUrl || story.video || baseArticle.featuredVideo,
-            imageCaption: story.headline,
+            imageCaption: story.headline || story.title,
         }
         : baseArticle;
 
     const isViral = Boolean(story);
-    const categoryLabel = isViral ? (story.section || 'वायरल') : 'क्रिकेट';
-    const categoryLink = isViral ? '/viral' : '/sports/cricket';
+    const categoryLabel = isViral ? (story.section || (videoItem ? 'वीडियो' : 'वायरल')) : 'क्रिकेट';
+    const categoryLink = isViral ? (videoItem ? '/videos' : '/viral') : '/sports/cricket';
 
     return (
-        <main className="article-page-wrapper">
+        <div className="article-page-wrapper">
             <div className="center-container">
                 <nav className="article-breadcrumb" aria-label="Breadcrumb">
                     <Link to="/">होम</Link>
@@ -158,7 +159,7 @@ export default function Videodetail() {
                                 {isPlaying ? (
                                     <iframe
                                         src={`https://www.youtube.com/embed/${CRICKET_YOUTUBE_ID}?autoplay=1&rel=0`}
-                                        title="भारत-ए बनाम पाकिस्तान-ए हाइलाइट्स"
+                                        title={article.headline}
                                         style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
                                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
                                         allowFullScreen
@@ -180,8 +181,8 @@ export default function Videodetail() {
                                         }}
                                     >
                                         <img
-                                            src={CRICKET_THUMBNAIL_URL}
-                                            alt="क्रिकेट वीडियो थंबनेल"
+                                            src={article.featuredImage || CRICKET_THUMBNAIL_URL}
+                                            alt={article.headline}
                                             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                                             onError={(e) => {
                                                 e.currentTarget.src = `https://img.youtube.com/vi/${CRICKET_YOUTUBE_ID}/hqdefault.jpg`;
@@ -198,61 +199,72 @@ export default function Videodetail() {
                                                 height: 68,
                                                 borderRadius: '50%',
                                                 background: 'rgba(220, 0, 0, 0.9)',
-                                                color: '#fff',
-                                                fontSize: 28,
                                                 display: 'flex',
                                                 alignItems: 'center',
                                                 justifyContent: 'center',
-                                                paddingLeft: 4,
+                                                boxShadow: '0 4px 16px rgba(0,0,0,0.4)',
+                                                transition: 'transform 0.15s ease',
                                             }}
                                         >
-                                            ▶
+                                            <svg
+                                                width="28"
+                                                height="28"
+                                                viewBox="0 0 24 24"
+                                                fill="#ffffff"
+                                                style={{ marginLeft: 3 }}
+                                            >
+                                                <path d="M8 5v14l11-7z" />
+                                            </svg>
                                         </span>
                                     </button>
                                 )}
                             </div>
-
-                            <figcaption className="img-caption">
-                                भारत-ए बनाम पाकिस्तान-ए: क्रिकेट मैच के हाइलाइट्स
-                            </figcaption>
+                            <figcaption className="img-caption">{article.imageCaption}</figcaption>
                         </figure>
 
                         <div className="article-body-content">
-                            {isViral ? (
-                                <p>{story.description || story.summary || article.headline}</p>
-                            ) : (
-                                <>
-                                    {article.bodyParagraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-
-                                    <section className="playing-xi-section">
-                                        <h2 className="playing-xi-title">दोनों टीमों की प्लेइंग-11</h2>
-                                        <div className="playing-xi-grid">
-                                            <div className="playing-xi-team">
-                                                <h3 className="xi-team-name"><img src={article.matchInfo.team1.flag} alt="" className="xi-flag" />भारत-ए</h3>
-                                                <ol className="xi-player-list">{article.playingXI.indiaA.map((player) => <li key={player}>{player}</li>)}</ol>
-                                            </div>
-                                            <div className="playing-xi-team">
-                                                <h3 className="xi-team-name"><img src={article.matchInfo.team2.flag} alt="" className="xi-flag" />पाकिस्तान-ए</h3>
-                                                <ol className="xi-player-list">{article.playingXI.pakistanA.map((player) => <li key={player}>{player}</li>)}</ol>
-                                            </div>
-                                        </div>
-                                    </section>
-
-                                    {article.bodyParagraphs2.map((paragraph, index) => <p key={`more-${index}`}>{paragraph}</p>)}
-                                </>
-                            )}
-                        </div>
-
-                        <div className="article-tags-row">
-                            {article.tags.map((tag) => (
-                                <Link key={tag} to={`/search?q=${encodeURIComponent(tag)}`} className="article-tag-pill">{tag}</Link>
+                            {article.bodyParagraphs.map((paragraph, index) => (
+                                <p key={index}>{paragraph}</p>
                             ))}
+
+                            {!isViral && (
+                                <section className="playing-xi-section">
+                                    <h2 className="playing-xi-title">दोनों टीमों की प्लेइंग-11</h2>
+                                    <div className="playing-xi-grid">
+                                        <div className="playing-xi-team">
+                                            <h3 className="xi-team-name">
+                                                <img src={article.matchInfo.team1.flag} alt="" className="xi-flag" />
+                                                {article.matchInfo.team1.name}
+                                            </h3>
+                                            <ol className="xi-players-list">
+                                                {article.playingXI.team1.map((player, idx) => (
+                                                    <li key={idx}>{player}</li>
+                                                ))}
+                                            </ol>
+                                        </div>
+                                        <div className="playing-xi-team">
+                                            <h3 className="xi-team-name">
+                                                <img src={article.matchInfo.team2.flag} alt="" className="xi-flag" />
+                                                {article.matchInfo.team2.name}
+                                            </h3>
+                                            <ol className="xi-players-list">
+                                                {article.playingXI.team2.map((player, idx) => (
+                                                    <li key={idx}>{player}</li>
+                                                ))}
+                                            </ol>
+                                        </div>
+                                    </div>
+                                </section>
+                            )}
+
+                            <p className="article-conclusion">{article.conclusion}</p>
                         </div>
-                        <ShareButtons className="article-share-bottom" />
+
+                        <ShareButtons className="bottom-share-bar" />
                     </article>
 
-                    <aside className="article-sidebar" aria-label="संबंधित सामग्री">
-                        <div className="article-sidebar-sticky">
+                    <aside className="article-sidebar-col">
+                        <div className="sticky-sidebar-inner">
                             <section className="sidebar-related-section">
                                 <h2 className="sidebar-section-title"><span className="accent-bar">|</span><span>संबंधित खबरें</span></h2>
                                 {relatedArticles.map((item) => (
@@ -275,6 +287,6 @@ export default function Videodetail() {
                     </aside>
                 </div>
             </div>
-        </main>
+        </div>
     );
 }

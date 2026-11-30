@@ -30,7 +30,7 @@ export default function NewsDetail() {
   const article = cricketArticleData;
 
   return (
-    <main className="article-page-wrapper">
+    <div className="article-page-wrapper">
       <div className="center-container">
 
 
@@ -109,39 +109,45 @@ export default function NewsDetail() {
                 <div className="playing-xi-grid">
                   <div className="playing-xi-team">
                     <h3 className="xi-team-name"><img src={article.matchInfo.team1.flag} alt="" className="xi-flag" />भारत-ए</h3>
-                    <ol className="xi-player-list">{article.playingXI.indiaA.map((player) => <li key={player}>{player}</li>)}</ol>
+                    <ol className="xi-players-list">
+                      {article.playingXI.team1.map((player, index) => <li key={index}>{player}</li>)}
+                    </ol>
                   </div>
                   <div className="playing-xi-team">
                     <h3 className="xi-team-name"><img src={article.matchInfo.team2.flag} alt="" className="xi-flag" />पाकिस्तान-ए</h3>
-                    <ol className="xi-player-list">{article.playingXI.pakistanA.map((player) => <li key={player}>{player}</li>)}</ol>
+                    <ol className="xi-players-list">
+                      {article.playingXI.team2.map((player, index) => <li key={index}>{player}</li>)}
+                    </ol>
                   </div>
                 </div>
               </section>
 
-              {article.bodyParagraphs2.map((paragraph, index) => <p key={`more-${index}`}>{paragraph}</p>)}
+              <p className="article-conclusion">{article.conclusion}</p>
             </div>
 
-            <div className="article-tags-row">
-              {article.tags.map((tag) => <Link key={tag} to={`/search?q=${encodeURIComponent(tag)}`} className="article-tag-pill">{tag}</Link>)}
-            </div>
-            <ShareButtons className="article-share-bottom" />
+            <ShareButtons className="bottom-share-bar" />
           </article>
 
-          <aside className="article-sidebar" aria-label="संबंधित सामग्री">
-            <div className="article-sidebar-sticky">
-              <section className="sidebar-related-section">
-                <h2 className="sidebar-section-title"><span className="accent-bar">|</span><span>संबंधित खबरें</span></h2>
-                {relatedArticles.map((item) => (
-                  <Link key={item.id} to={item.url} className="sidebar-related-card">
-                    <div className="sidebar-related-thumb"><img src={item.imageUrl} alt={item.title} loading="lazy" /></div>
-                    <div className="sidebar-related-body"><h3 className="sidebar-related-title">{item.title}</h3><span className="sidebar-related-time">{item.time}</span></div>
-                  </Link>
-                ))}
+          <aside className="article-sidebar-col">
+            <div className="sticky-sidebar-inner">
+              <section className="sidebar-widget" aria-label="संबंधित खबरें">
+                <h3 className="sidebar-widget-title"><span>संबंधित खबरें</span></h3>
+                <div className="sidebar-related-list">
+                  {relatedArticles.map((item) => (
+                    <article key={item.id} className="related-news-card">
+                      <div className="related-img-wrap"><img src={item.imageUrl} alt={item.headline} loading="lazy" /></div>
+                      <div className="related-content">
+                        <span className="related-time">{item.time}</span>
+                        <h4 className="related-headline"><Link to={item.url}>{item.headline}</Link></h4>
+                      </div>
+                    </article>
+                  ))}
+                </div>
               </section>
 
-              <section className="sidebar-trending-section">
-                <h2 className="sidebar-section-title"><span className="accent-bar">|</span><span>ट्रेंडिंग</span></h2>
-                {article.trending.map((item, index) => (
+              <section className="sidebar-widget" aria-label="ट्रेंडिंग खबरें">
+                <h3 className="sidebar-widget-title"><span>ट्रेंडिंग खबरें</span></h3>
+                {article.trendingList?.map((item, index) => (
                   <Link key={item} to="/taazakhabar" className="sidebar-trending-item">
                     <span className="trending-number">{index + 1}</span><span className="trending-text">{item}</span><IoMdArrowForward size={14} className="trending-arrow" />
                   </Link>
@@ -151,6 +157,6 @@ export default function NewsDetail() {
           </aside>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

@@ -7,8 +7,8 @@ import { getRouteForCategory } from '../data/routeMap';
 export default function MobileDrawer({ isOpen, onClose }) {
   return (
     <>
-      <div 
-        className={`mobile-drawer-overlay ${isOpen ? 'active' : ''}`} 
+      <div
+        className={`mobile-drawer-overlay ${isOpen ? 'active' : ''}`}
         onClick={onClose}
       />
       <div className={`mobile-drawer ${isOpen ? 'open' : ''}`}>

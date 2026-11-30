@@ -2,9 +2,43 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { ChevronDown, Search, Moon, Sun } from 'lucide-react';
 import { BsThreeDots } from 'react-icons/bs';
+import {
+  FaYoutube,
+  FaFacebookF,
+  FaLinkedinIn,
+  FaWhatsapp,
+  FaInstagram,
+} from 'react-icons/fa';
+import { FaXTwitter } from 'react-icons/fa6';
+import { SiGooglenews } from 'react-icons/si';
 import { navCategories, moreMenuItems } from '../data/navigation';
 import { getRouteForCategory, getCategoryFromPath } from '../data/routeMap';
-import { socialMediaLinks } from '../data/social';
+
+const socials = [
+  { id: 'twitter', title: 'X (Twitter)', href: '/social/twitter', bg: '#000000', Icon: FaXTwitter, size: 15 },
+  { id: 'youtube', title: 'YouTube', href: '/social/youtube', bg: '#ff0000', Icon: FaYoutube, size: 18 },
+  { id: 'facebook', title: 'Facebook', href: '/social/facebook', bg: '#1877f2', Icon: FaFacebookF, size: 15 },
+  { id: 'linkedin', title: 'LinkedIn', href: '/social/linkedin', bg: '#0a66c2', Icon: FaLinkedinIn, size: 15 },
+  { id: 'whatsapp', title: 'WhatsApp', href: '/social/whatsapp', bg: '#25d366', Icon: FaWhatsapp, size: 18 },
+  {
+    id: 'instagram',
+    title: 'Instagram',
+    href: '/social/instagram',
+    bg: 'linear-gradient(135deg, #f58529 0%, #dd2a7b 50%, #8134af 100%)',
+    Icon: FaInstagram,
+    size: 17,
+  },
+  {
+    id: 'googlenews',
+    title: 'Google News',
+    href: '/social/googlenews',
+    bg: '#e8f0fe',
+    Icon: SiGooglenews,
+    size: 16,
+    color: '#4285f4',
+    className: 'gnews',
+  },
+];
 
 export default function Header({ darkMode, setDarkMode, activePage, setActivePage, onNavigateToHome, onNavigateToLatest, onOpenDrawer }) {
   const location = useLocation();
@@ -30,7 +64,7 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
     if (dropdownTimeoutRef.current) clearTimeout(dropdownTimeoutRef.current);
     dropdownTimeoutRef.current = setTimeout(() => {
       setActiveDropdown(null);
-    }, 220);
+    }, 150);
   };
 
   useEffect(() => {
@@ -105,9 +139,9 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
 
           {/* Center: logo */}
           <div className="custom-topbar-center">
-            <Link 
-              to="/" 
-              className="custom-logo-wrap" 
+            <Link
+              to="/"
+              className="custom-logo-wrap"
               aria-label="Navbharat Home"
             >
               <img src="/assets/logo.png" alt="नवभारत" className="custom-navbharat-logo" />
@@ -121,10 +155,10 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
             </a>
 
             <div className="custom-social-circles">
-              {socialMediaLinks.map(({ id, title, url, href, fallbackUrl, bg, Icon, size, color, className }) => (
-                <a
-                  key={id}
-                  href={url || href || fallbackUrl}
+              {socials.map(({ title, href, bg, Icon, size, color, className }) => (
+                <Link
+                  key={title}
+                  to={href}
                   target="_blank"
                   rel="noopener noreferrer"
                   title={title}
@@ -132,8 +166,8 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
                   className={`soc-circle ${className || ''}`}
                   style={{ background: bg, color: color || '#fff' }}
                 >
-                  {Icon && <Icon size={size} />}
-                </a>
+                  <Icon size={size} />
+                </Link>
               ))}
             </div>
           </div>
@@ -151,11 +185,11 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
               const isItemActive = isItemHome
                 ? isHome
                 : !isHome && (
-                    item.name === currentCategory ||
-                    (item.name === "ताजा खबर" && (currentCategory === "ताजा खबर" || currentCategory === "ताज़ा खबर")) ||
-                    (item.name === "एस्ट्रो" && (currentCategory === "एस्ट्रो" || location.pathname.startsWith('/astro') || location.pathname.includes('rashifal') || location.pathname.includes('panchang'))) ||
-                    (item.subItems && item.subItems.some(sub => sub.name === currentCategory || location.pathname === getRouteForCategory(sub.name)))
-                  );
+                  item.name === currentCategory ||
+                  (item.name === "ताजा खबर" && (currentCategory === "ताजा खबर" || currentCategory === "ताज़ा खबर")) ||
+                  (item.name === "एस्ट्रो" && (currentCategory === "एस्ट्रो" || location.pathname.startsWith('/astro') || location.pathname.includes('rashifal') || location.pathname.includes('panchang'))) ||
+                  (item.subItems && item.subItems.some(sub => sub.name === currentCategory || location.pathname === getRouteForCategory(sub.name)))
+                );
 
               return (
                 <li
@@ -164,10 +198,9 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
                   onMouseEnter={() => handleMouseEnterItem(item.hasDropdown ? idx : null)}
                   onMouseLeave={handleMouseLeaveItem}
                 >
-                  <Link 
-                    to={targetTo} 
+                  <Link
+                    to={targetTo}
                     className={`custom-nav-link ${isItemActive ? 'active' : ''}`}
-                    onMouseEnter={() => handleMouseEnterItem(item.hasDropdown ? idx : null)}
                     onClick={() => setActiveDropdown(null)}
                   >
                     <span>{item.name}</span>
@@ -175,18 +208,19 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
                   </Link>
 
                   {item.hasDropdown && activeDropdown === idx && (
-                    <ul 
+                    <ul
                       className="custom-dropdown-menu"
                       onMouseEnter={() => {
                         if (dropdownTimeoutRef.current) clearTimeout(dropdownTimeoutRef.current);
                       }}
+                      onMouseLeave={handleMouseLeaveItem}
                     >
                       {item.subItems.map((sub, sIdx) => {
                         const isSubActive = !isHome && (currentCategory === sub.name || location.pathname === getRouteForCategory(sub.name));
                         const subTarget = getRouteForCategory(sub.name);
                         return (
                           <li key={sIdx} className="dropdown-item">
-                            <Link 
+                            <Link
                               to={subTarget}
                               className={isSubActive ? 'active-sub' : ''}
                               onClick={() => setActiveDropdown(null)}
@@ -208,12 +242,11 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
               onMouseEnter={() => handleMouseEnterItem('more')}
               onMouseLeave={handleMouseLeaveItem}
             >
-              <button 
+              <button
                 type="button"
                 className={`custom-nav-link more-btn ${activeDropdown === 'more' ? 'active' : ''}`}
                 aria-label="More Categories"
                 title="अन्य श्रेणियां"
-                onMouseEnter={() => handleMouseEnterItem('more')}
                 onClick={(e) => {
                   e.stopPropagation();
                   setActiveDropdown(prev => prev === 'more' ? null : 'more');
@@ -223,11 +256,12 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
               </button>
 
               {activeDropdown === 'more' && (
-                <ul 
+                <ul
                   className="custom-dropdown-menu more-dropdown"
                   onMouseEnter={() => {
                     if (dropdownTimeoutRef.current) clearTimeout(dropdownTimeoutRef.current);
                   }}
+                  onMouseLeave={handleMouseLeaveItem}
                 >
                   {moreMenuItems.map((m, mIdx) => {
                     const isMoreActive = !isHome && currentCategory === m.name;
@@ -235,7 +269,7 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
 
                     return (
                       <li key={mIdx} className="dropdown-item">
-                        <Link 
+                        <Link
                           to={targetLink}
                           className={isMoreActive ? 'active-sub' : ''}
                           onClick={() => setActiveDropdown(null)}
@@ -250,7 +284,7 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
             </li>
 
             {/* Theme toggle */}
-            <li 
+            <li
               className="custom-nav-item theme-nav-item"
               onMouseEnter={() => handleMouseEnterItem(null)}
             >
@@ -267,7 +301,7 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
           </ul>
 
           {/* Search */}
-          <div 
+          <div
             className="custom-nav-search-wrap"
             onMouseEnter={() => handleMouseEnterItem(null)}
           >
