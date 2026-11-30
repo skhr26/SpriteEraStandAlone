@@ -29,6 +29,9 @@ export default function MobileDrawer({ isOpen, onClose }) {
               </li>
             ))}
             <li className="drawer-menu-item">
+
+            </li>
+            <li className="drawer-menu-item">
               <Link to="/viral" onClick={onClose}>
                 📹 वायरल (Viral)
               </Link>

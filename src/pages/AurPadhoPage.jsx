@@ -1,63 +1,106 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useSearchParams, useLocation, Navigate } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { getCategoryFromPath } from '../data/routeMap';
-import { 
-  aurPadhoLeadFeatured, 
-  aurPadhoLeadCol1List, 
-  aurPadhoLeadCol2List, 
-  aurPadhoLeadCol3List, 
+import {
+  aurPadhoLeadFeatured,
+  aurPadhoLeadCol1List,
+  aurPadhoLeadCol2List,
+  aurPadhoLeadCol3List,
   aurPadhoGridArticles,
   astroLeadFeatured,
   astroLeadCol1List,
   astroLeadCol2List,
   astroLeadCol3List,
-  astroGridArticles
+  astroGridArticles,
 } from '../data/aurPadho';
+
+const INITIAL_VISIBLE_COUNT = 9;
+const LOAD_MORE_COUNT = 6;
+const ASTRO_TITLES = new Set([
+  'एस्ट्रो',
+  'दैनिक राशिफल',
+  'साप्ताहिक राशिफल',
+  'पंचांग',
+  'अंकज्योतिष',
+]);
+
+const NEWS_PAGE_DATA = {
+  leadFeatured: aurPadhoLeadFeatured,
+  leadCol1List: aurPadhoLeadCol1List,
+  leadCol2List: aurPadhoLeadCol2List,
+  leadCol3List: aurPadhoLeadCol3List,
+  gridArticles: aurPadhoGridArticles,
+};
+
+const ASTRO_PAGE_DATA = {
+  leadFeatured: astroLeadFeatured,
+  leadCol1List: astroLeadCol1List,
+  leadCol2List: astroLeadCol2List,
+  leadCol3List: astroLeadCol3List,
+  gridArticles: astroGridArticles,
+};
+
+function handleImageError(event) {
+  event.currentTarget.onerror = null;
+  event.currentTarget.src = '/assets/placeholder.svg';
+}
 
 export default function AurPadhoPage() {
   const [searchParams] = useSearchParams();
   const location = useLocation();
-  const [visibleCount, setVisibleCount] = useState(9);
+  const { category: categorySlug, slug, stateSlug, citySlug } = useParams();
+  const [visibleState, setVisibleState] = useState(() => ({
+    locationKey: location.key,
+    count: INITIAL_VISIBLE_COUNT,
+  }));
+  const visibleCount = visibleState.locationKey === location.key
+    ? visibleState.count
+    : INITIAL_VISIBLE_COUNT;
 
-  // Dynamic category heading resolved from URL path or query parameter
+  // Build the current category URL from route params, with legacy paths as fallback.
+  const routePath = stateSlug
+    ? `/state/${stateSlug}${citySlug ? `/${citySlug}` : ''}`
+    : categorySlug
+      ? `/${categorySlug}${slug ? `/${slug}` : ''}`
+      : location.pathname;
+
+  // Resolve the heading from the dynamic route or legacy query/state values.
   const rawParam = searchParams.get('category') || searchParams.get('title') || location.state?.category;
-  const categoryTitle = getCategoryFromPath(location.pathname, rawParam);
+  const categoryTitle = getCategoryFromPath(routePath, rawParam);
 
   // Detect if current route belongs to Astro / Horoscope
-  const isAstro = categoryTitle === 'एस्ट्रो' || 
-                  categoryTitle === 'दैनिक राशिफल' || 
-                  categoryTitle === 'साप्ताहिक राशिफल' || 
-                  categoryTitle === 'पंचांग' || 
-                  categoryTitle === 'अंकज्योतिष' || 
-                  location.pathname.startsWith('/astro') ||
-                  location.pathname.includes('rashifal') ||
-                  location.pathname.includes('panchang');
-
-  const leadFeatured = isAstro ? astroLeadFeatured : aurPadhoLeadFeatured;
-  const leadCol1List = isAstro ? astroLeadCol1List : aurPadhoLeadCol1List;
-  const leadCol2List = isAstro ? astroLeadCol2List : aurPadhoLeadCol2List;
-  const leadCol3List = isAstro ? astroLeadCol3List : aurPadhoLeadCol3List;
-  const gridArticles = isAstro ? astroGridArticles : aurPadhoGridArticles;
-
-  // If visiting Web Stories, route directly to the dedicated Web Stories page
-  if (categoryTitle === 'वेब स्टोरीज़' || categoryTitle === 'वेब स्टोरीज' || location.pathname.includes('web-stories')) {
-    return <Navigate to="/ampstories/web-stories" replace />;
-  }
+  const pathname = routePath.toLowerCase();
+  const isAstro = ASTRO_TITLES.has(categoryTitle) ||
+    pathname.startsWith('/astro') ||
+    pathname.includes('rashifal') ||
+    pathname.includes('panchang');
+  const { leadFeatured, leadCol1List, leadCol2List, leadCol3List, gridArticles } =
+    isAstro ? ASTRO_PAGE_DATA : NEWS_PAGE_DATA;
 
   useEffect(() => {
     document.title = `${categoryTitle} - Navbharat Live`;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [categoryTitle]);
 
-  const handleLoadMore = () => {
-    setVisibleCount(prev => Math.min(prev + 6, gridArticles.length));
-  };
+  const displayedArticles = useMemo(
+    () => gridArticles.slice(0, visibleCount),
+    [gridArticles, visibleCount],
+  );
 
-  const displayedArticles = gridArticles.slice(0, visibleCount);
+  // If visiting Web Stories, route directly to the dedicated Web Stories page
+  if (categoryTitle === 'वेब स्टोरीज़' || categoryTitle === 'वेब स्टोरीज' || routePath.includes('web-stories')) {
+    return <Navigate to="/ampstories/web-stories" replace />;
+  }
+
+  const handleLoadMore = () => {
+    setVisibleState({
+      locationKey: location.key,
+      count: Math.min(visibleCount + LOAD_MORE_COUNT, gridArticles.length),
+    });
+  };
 
   return (
     <div className="taza-khabar-page" data-testid="aur-padho-page">
-      
+
       {/* ── 1. Top Leaderboard Ad Placeholder ── */}
       <div className="center-container taza-top-ad-container">
         <div className="taza-top-ad-box" aria-label="Advertisement Banner"></div>
@@ -81,39 +124,40 @@ export default function AurPadhoPage() {
       {/* ── 3. Top 3-Column Lead Section ── */}
       <div className="center-container taza-lead-section">
         <div className="taza-lead-3col-grid">
-          
+
           {/* ── Column 1: Featured Story + 3 Compact Stories ── */}
           <div className="taza-col-1">
             {/* Featured Big Card */}
-            <div 
-              data-test-id="story-card" 
+            <div
+              data-test-id="story-card"
               className="arr--story-card with-rounded-corners storycard-m_card__KJwRa taza-feat-card"
             >
-              <Link 
-                data-test-id="arr--hero-image" 
-                aria-label="fallback-hero-image" 
-                className="arr--hero-image with-rounded-corners hero-image-m_hero-image__3lraV taza-hero-image" 
+              <Link
+                data-test-id="arr--hero-image"
+                aria-label="fallback-hero-image"
+                className="arr--hero-image with-rounded-corners hero-image-m_hero-image__3lraV taza-hero-image"
                 to={leadFeatured.url}
               >
                 <div className="hero-image-m_image-wrapper__2EIzt taza-image-wrapper">
-                  <figure 
-                    className="arr--responsive-hero-image with-rounded-corners hero-image-m_image__1mz0U taza-responsive-figure" 
+                  <figure
+                    className="arr--responsive-hero-image with-rounded-corners hero-image-m_image__1mz0U taza-responsive-figure"
                     style={{ paddingTop: '56.25%' }}
                   >
-                    <img 
-                      src={leadFeatured.imageUrl} 
-                      alt={leadFeatured.title} 
-                      className="qt-image arr-image-placeholder taza-feat-img" 
-                      width="100%" 
-                      height="100%"
-                      onError={(e) => { e.currentTarget.src = '/assets/placeholder.svg'; }}
+                    <img
+                      src={leadFeatured.imageUrl || '/assets/placeholder.svg'}
+                      alt={leadFeatured.title}
+                      className="qt-image arr-image-placeholder taza-feat-img"
+                      loading="eager"
+                      fetchPriority="high"
+                      decoding="async"
+                      onError={handleImageError}
                     />
                   </figure>
                 </div>
               </Link>
 
-              <div 
-                data-test-id="story-card-content" 
+              <div
+                data-test-id="story-card-content"
                 className="arr--content-wrapper with-rounded-corners taza-content-wrapper"
               >
                 <div className="arr--default-story-content" data-test-id="default-story-content">
@@ -140,11 +184,13 @@ export default function AurPadhoPage() {
               {leadCol1List.map((item) => (
                 <article key={item.id} className="taza-compact-item left-thumb">
                   <Link to={item.url} className="taza-compact-thumb-wrap">
-                    <img 
-                      src={item.imageUrl} 
-                      alt={item.title} 
+                    <img
+                      src={item.imageUrl || '/assets/placeholder.svg'}
+                      alt={item.title}
                       className="taza-compact-thumb"
-                      onError={(e) => { e.currentTarget.src = '/assets/placeholder.svg'; }}
+                      loading="lazy"
+                      decoding="async"
+                      onError={handleImageError}
                     />
                   </Link>
                   <div className="taza-compact-body">
@@ -170,11 +216,13 @@ export default function AurPadhoPage() {
                     <div className="taza-compact-time">{item.time}</div>
                   </div>
                   <Link to={item.url} className="taza-compact-thumb-wrap">
-                    <img 
-                      src={item.imageUrl} 
-                      alt={item.title} 
+                    <img
+                      src={item.imageUrl || '/assets/placeholder.svg'}
+                      alt={item.title}
                       className="taza-compact-thumb"
-                      onError={(e) => { e.currentTarget.src = '/assets/placeholder.svg'; }}
+                      loading="lazy"
+                      decoding="async"
+                      onError={handleImageError}
                     />
                   </Link>
                 </article>
@@ -198,11 +246,13 @@ export default function AurPadhoPage() {
                     <div className="taza-compact-time">{item.time}</div>
                   </div>
                   <Link to={item.url} className="taza-compact-thumb-wrap">
-                    <img 
-                      src={item.imageUrl} 
-                      alt={item.title} 
+                    <img
+                      src={item.imageUrl || '/assets/placeholder.svg'}
+                      alt={item.title}
                       className="taza-compact-thumb"
-                      onError={(e) => { e.currentTarget.src = '/assets/placeholder.svg'; }}
+                      loading="lazy"
+                      decoding="async"
+                      onError={handleImageError}
                     />
                   </Link>
                 </article>
@@ -217,37 +267,37 @@ export default function AurPadhoPage() {
       <div className="center-container taza-grid-section">
         <div className="taza-articles-grid">
           {displayedArticles.map((article) => (
-            <div 
-              key={article.id} 
-              data-test-id="story-card" 
+            <div
+              key={article.id}
+              data-test-id="story-card"
               className="arr--story-card with-rounded-corners storycard-m_card__KJwRa storycard-m_default-card__1-POn taza-story-card"
             >
-              <Link 
-                data-test-id="arr--hero-image" 
-                aria-label="fallback-hero-image" 
-                className="arr--hero-image with-rounded-corners hero-image-m_hero-image__3lraV taza-hero-image" 
+              <Link
+                data-test-id="arr--hero-image"
+                aria-label="fallback-hero-image"
+                className="arr--hero-image with-rounded-corners hero-image-m_hero-image__3lraV taza-hero-image"
                 to={article.url}
               >
                 <div className="hero-image-m_image-wrapper__2EIzt taza-image-wrapper">
-                  <figure 
-                    className="arr--responsive-hero-image with-rounded-corners hero-image-m_image__1mz0U taza-responsive-figure" 
+                  <figure
+                    className="arr--responsive-hero-image with-rounded-corners hero-image-m_image__1mz0U taza-responsive-figure"
                     style={{ paddingTop: '56.25%' }}
                   >
-                    <img 
-                      src={article.imageUrl} 
-                      alt={article.title} 
-                      className="qt-image arr-image-placeholder taza-card-img" 
-                      width="100%" 
-                      height="100%"
-                      onError={(e) => { e.currentTarget.src = '/assets/placeholder.svg'; }}
+                    <img
+                      src={article.imageUrl || '/assets/placeholder.svg'}
+                      alt={article.title}
+                      className="qt-image arr-image-placeholder taza-card-img"
+                      loading="lazy"
+                      decoding="async"
+                      onError={handleImageError}
                     />
                   </figure>
                   <div className="hero-image-m_icon-wrapper__3ogj_"></div>
                 </div>
               </Link>
 
-              <div 
-                data-test-id="story-card-content" 
+              <div
+                data-test-id="story-card-content"
                 className="arr--content-wrapper with-rounded-corners storycardContent-m_wrapper__TEmfA taza-content-wrapper"
               >
                 <div className="arr--default-story-content" data-test-id="default-story-content">
@@ -279,8 +329,8 @@ export default function AurPadhoPage() {
         {/* ── 5. "और पढ़ें" (Load More) Button ── */}
         {visibleCount < gridArticles.length && (
           <div className="taza-load-more-wrap">
-            <button 
-              type="button" 
+            <button
+              type="button"
               className="taza-load-more-btn"
               onClick={handleLoadMore}
             >

@@ -8,7 +8,7 @@ import {
   LinkedInCircleIcon,
   WhatsAppCircleIcon,
   InstagramCircleIcon,
-  GoogleNewsCircleIcon
+  GoogleNewsCircleIcon,
 } from './SocialIcons';
 import { footerNavSections, footerLegalLinks } from '../data/navigation';
 

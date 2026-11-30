@@ -1,76 +1,107 @@
-import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { aurPadhoWebStoriesList } from '../data/aurPadhoWebStories';
 
+const INITIAL_VISIBLE_COUNT = 12;
+const LOAD_MORE_COUNT = 6;
+const WEB_STORY_PLAYER_BASE = '/ampstories/web-stories';
+
+function getStoryUrl(story) {
+  if (story.url) return story.url;
+
+  const identifier = story.slug ?? story.id;
+  return identifier == null
+    ? WEB_STORY_PLAYER_BASE
+    : `${WEB_STORY_PLAYER_BASE}/${encodeURIComponent(identifier)}`;
+}
+
+function hideBrokenImage(event) {
+  event.currentTarget.style.display = 'none';
+}
+
 export default function AurpadhoWebStoriesPage() {
-  const [visibleCount, setVisibleCount] = useState(12);
+  const location = useLocation();
+  const [visibleState, setVisibleState] = useState(() => ({
+    locationKey: location.key,
+    count: INITIAL_VISIBLE_COUNT,
+  }));
+  const visibleCount = visibleState.locationKey === location.key
+    ? visibleState.count
+    : INITIAL_VISIBLE_COUNT;
 
   useEffect(() => {
     document.title = 'वेब स्टोरीज़ | नवभारत';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const handleLoadMore = () => {
-    setVisibleCount(prev => Math.min(prev + 6, aurPadhoWebStoriesList.length));
-  };
+  const displayedStories = useMemo(
+    () => aurPadhoWebStoriesList.slice(0, visibleCount),
+    [visibleCount],
+  );
 
-  const displayedStories = aurPadhoWebStoriesList.slice(0, visibleCount);
+  const handleLoadMore = () => {
+    setVisibleState((previous) => {
+      const currentCount = previous.locationKey === location.key
+        ? previous.count
+        : INITIAL_VISIBLE_COUNT;
+
+      return {
+        locationKey: location.key,
+        count: Math.min(currentCount + LOAD_MORE_COUNT, aurPadhoWebStoriesList.length),
+      };
+    });
+  };
 
   return (
     <div className="ws-page-wrapper" data-testid="aurpadho-webstories-page">
-      <main className="wrap">
-        {/* Section Heading with Red Bar strictly matching user's template */}
+      <div className="wrap">
         <h1 className="section-title">वेब स्टोरीज़</h1>
 
-        {/* 6-Column 9:16 Portrait Grid strictly matching user's template */}
-        <section className="stories" id="stories">
-          {displayedStories.map((story) => (
-            <Link 
-              key={story.id} 
-              to={story.url || `/ampstories/web-stories/${story.slug || story.id}`} 
-              className="story"
-              title={story.headline}
-            >
-              {/* Colorful gradient placeholder */}
-              <div 
-                className="ph" 
-                style={{ background: story.gradient }} 
-              />
-              
-              {/* High-res Image overlay */}
-              <img 
-                src={story.imageUrl} 
-                alt={story.headline} 
-                loading="lazy"
-                onError={(e) => { 
-                  // If image fails, keep clean gradient visible
-                  e.currentTarget.style.display = 'none'; 
-                }}
-              />
+        <section className="stories" id="stories" aria-label="वेब स्टोरीज़">
+          {displayedStories.map((story, index) => {
+            const headline = story.headline || story.title || 'वेब स्टोरी';
 
-              {/* Frosted Glass Floating Caption */}
-              <div className="cap">
-                {story.headline}
-              </div>
-            </Link>
-          ))}
+            return (
+              <Link
+                key={story.id ?? story.slug ?? story.url ?? `${headline}-${index}`}
+                to={getStoryUrl(story)}
+                className="story"
+                title={headline}
+                aria-label={`${headline} पढ़ें`}
+              >
+                <div
+                  className="ph"
+                  style={{ background: story.gradient || 'linear-gradient(135deg, #e31b23, #7c2d92)' }}
+                  aria-hidden="true"
+                />
+
+                {story.imageUrl && (
+                  <img
+                    src={story.imageUrl}
+                    alt={headline}
+                    loading="lazy"
+                    decoding="async"
+                    onError={hideBrokenImage}
+                  />
+                )}
+
+                <div className="cap">{headline}</div>
+              </Link>
+            );
+          })}
         </section>
 
-        {/* Load More Button strictly matching user's template */}
         {visibleCount < aurPadhoWebStoriesList.length && (
-          <button 
-            type="button" 
-            className="more" 
-            id="moreBtn"
+          <button
+            type="button"
+            className="more"
             onClick={handleLoadMore}
           >
             और पढ़ें
           </button>
         )}
-      </main>
+      </div>
     </div>
   );
 }
 
-// Named alias export matching user's requested naming convention
 export { AurpadhoWebStoriesPage as aurpadhoWebStoriesPage };
