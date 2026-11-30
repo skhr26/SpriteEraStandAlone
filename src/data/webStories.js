@@ -1,14 +1,19 @@
 /**
  * Web Stories Content (वेब स्टोरीज़ - 9:16 Portrait Cards)
- * Used in WebStories component with authentic Quintype/Navbharat routes
- */
-
-/**
- * Web Stories Content (वेब स्टोरीज़ - 9:16 Portrait Cards)
- * Matches user's exact reference screenshot (media_1795779899347_5cfcaecc.jpg)
+ * Matches user's exact reference screenshot (media_1795952061052_cb4f6052.jpg)
+ * and authentic Navbharat routes (/ampstories/web-stories/...)
  */
 
 export const webStoriesList = [
+  {
+    id: "black-wedding-outfits-styling-ideas-rrs05",
+    slug: "black-wedding-outfits-styling-ideas-rrs05",
+    url: "/ampstories/web-stories/black-wedding-outfits-styling-ideas-rrs05",
+    headline: "Black Wedding Outfits: शादी में ब्लैक पहनना है तो इन तरीकों से बनाएं अपना लुक सबसे खास",
+    section: "फैशन",
+    slidesCount: 6,
+    imageUrl: "/assets/ws-black-wedding.jpg"
+  },
   {
     id: "work-is-underway-on-5-new-tata-suvs-nexon-to-the-safari-ev-arrive-by-2027-srs13",
     slug: "work-is-underway-on-5-new-tata-suvs-nexon-to-the-safari-ev-arrive-by-2027-srs13",
@@ -19,18 +24,18 @@ export const webStoriesList = [
     imageUrl: "/assets/ws-tata-suv.jpg"
   },
   {
-    id: "budget-friendly-sarees-designer-look-shopping-guide-srs14",
-    slug: "budget-friendly-sarees-designer-look-shopping-guide-srs14",
-    url: "/ampstories/web-stories/budget-friendly-sarees-designer-look-shopping-guide-srs14",
+    id: "how-to-choose-expensive-looking-sarees-on-a-budget-fashion-style-asp28",
+    slug: "how-to-choose-expensive-looking-sarees-on-a-budget-fashion-style-asp28",
+    url: "/ampstories/web-stories/how-to-choose-expensive-looking-sarees-on-a-budget-fashion-style-asp28",
     headline: "Budget Friendly Sarees: कम बजट में चाहिए डिजाइनर साड़ी जैसा लुक? खरीदते समय अपनाएं ये तरीके",
     section: "फैशन",
     slidesCount: 6,
     imageUrl: "/assets/ws-budget-saree.jpg"
   },
   {
-    id: "wedding-wardrobe-2027-bridal-bollywood-actress-sarees-srs15",
-    slug: "wedding-wardrobe-2027-bridal-bollywood-actress-sarees-srs15",
-    url: "/ampstories/web-stories/wedding-wardrobe-2027-bridal-bollywood-actress-sarees-srs15",
+    id: "bollywood-inspired-bridal-saree-trends-2027-rrs05",
+    slug: "bollywood-inspired-bridal-saree-trends-2027-rrs05",
+    url: "/ampstories/web-stories/bollywood-inspired-bridal-saree-trends-2027-rrs05",
     headline: "Wedding Wardrobe 2027: दुल्हन के वॉर्डरोब में जरूर शामिल करें बॉलीवुड एक्ट्रेसेस जैसी ये साड़ियां",
     section: "फैशन",
     slidesCount: 8,
@@ -46,10 +51,10 @@ export const webStoriesList = [
     imageUrl: "/assets/ws-winter-superfoods.jpg"
   },
   {
-    id: "27-november-love-career-lucky-colors-numerology-srs17",
-    slug: "27-november-love-career-lucky-colors-numerology-srs17",
-    url: "/ampstories/web-stories/27-november-love-career-lucky-colors-numerology-srs17",
-    headline: "27 November Love Career Lucky Colors: किस मूलांक की चमकेगी किस्मत? जानें प्यार और करियर का हाल",
+    id: "mulank-rashifal-28-november-2026-love-career-lucky-colour-asp28",
+    slug: "mulank-rashifal-28-november-2026-love-career-lucky-colour-asp28",
+    url: "/ampstories/web-stories/mulank-rashifal-28-november-2026-love-career-lucky-colour-asp28",
+    headline: "28 November Numerology Love & Career: मूलांक 1 से 9 तक जानें लव लाइफ, करियर और शुभ रंग",
     section: "एस्ट्रो",
     slidesCount: 9,
     imageUrl: "/assets/ws-numerology-lucky.jpg"

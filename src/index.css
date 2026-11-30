@@ -9,8 +9,8 @@
 
 :root {
   /* Dimensions & Spacing */
-  --max-content-width: 1172px;
-  --container-padding: 16px;
+  --max-content-width: 1380px;
+  --container-padding: 20px;
   --border-radius-sm: 4px;
   --border-radius-md: 8px;
   --border-radius-lg: 12px;
@@ -572,10 +572,10 @@ body.dark-mode .custom-bottom-navbar.is-sticky {
 .custom-dropdown-menu::before {
   content: '';
   position: absolute;
-  top: -10px;
-  left: 0;
-  right: 0;
-  height: 10px;
+  top: -8px;
+  left: -8px;
+  right: -8px;
+  height: 8px;
 }
 
 @keyframes dropdownFade {
@@ -1286,6 +1286,280 @@ body.dark-mode .mahtari-ad-banner-box {
   background-color: #1557b0;
 }
 
+.floating-notification-bell.active {
+  background-color: #1557b0;
+  box-shadow: 0 4px 16px rgba(21, 87, 176, 0.6);
+}
+
+/* ==========================================================================
+   News Hub / iZooto Notifications Modal Popup
+   Match: media_1796027360473_b54f094c.jpg
+   ========================================================================== */
+.newshub-popup-card {
+  position: absolute;
+  bottom: 58px;
+  right: 0;
+  width: 380px;
+  max-width: calc(100vw - 32px);
+  height: min(650px, calc(100vh - 110px));
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25), 0 2px 10px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  z-index: 10001;
+  animation: newshub-slide-up 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: bottom right;
+}
+
+@keyframes newshub-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Header: Blue Banner with Title and Black Close Button */
+.newshub-header {
+  background: #1a73e8;
+  padding: 16px 20px 18px;
+  position: relative;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.newshub-header-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.newshub-title {
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.2px;
+}
+
+.newshub-subtitle {
+  color: rgba(255, 255, 255, 0.9);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12.5px;
+  font-weight: 400;
+  margin-top: 4px;
+  display: block;
+}
+
+.newshub-subtitle u {
+  text-decoration: underline;
+}
+
+.newshub-close-btn {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #000000;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, transform 0.15s ease;
+  padding: 0;
+}
+
+.newshub-close-btn:hover {
+  background: #262626;
+  transform: translateY(-50%) scale(1.08);
+}
+
+/* News Items List */
+.newshub-list {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+  display: flex;
+  flex-direction: column;
+}
+
+.newshub-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.newshub-list::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.newshub-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 15px 20px;
+  border-bottom: 1px solid #f1f3f5;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.15s ease;
+}
+
+.newshub-item:last-child {
+  border-bottom: none;
+}
+
+.newshub-item:hover {
+  background-color: #f8fafc;
+}
+
+.newshub-thumb-wrap {
+  width: 108px;
+  min-width: 108px;
+  height: 72px;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #e5e7eb;
+  flex-shrink: 0;
+}
+
+.newshub-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.newshub-item-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.newshub-item-title {
+  font-family: 'Mukta', 'Noto Sans Devanagari', sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #1e293b;
+  margin: 0 0 8px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.15s ease;
+}
+
+.newshub-item:hover .newshub-item-title {
+  color: #e8262b;
+}
+
+.newshub-item-time {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+/* Footer: Subscribe Button */
+.newshub-footer {
+  padding: 18px 20px;
+  background: #f8fafc;
+  border-top: 1px solid #eef0f2;
+  flex-shrink: 0;
+}
+
+.newshub-subscribe-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 15px 20px;
+  background: #000000;
+  color: #ffffff;
+  border-radius: 9999px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  text-align: center;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.newshub-subscribe-btn:hover {
+  background: #262626;
+  transform: translateY(-1px);
+}
+
+.newshub-subscribe-btn:active {
+  transform: translateY(0);
+}
+
+.newshub-subscribe-btn.subscribed {
+  background: #16a34a;
+}
+
+/* Dark Mode Overrides */
+body.dark-mode .newshub-popup-card {
+  background: #18181b;
+  border-color: #27272a;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+}
+
+body.dark-mode .newshub-item {
+  border-bottom-color: #27272a;
+}
+
+body.dark-mode .newshub-item:hover {
+  background-color: #27272a;
+}
+
+body.dark-mode .newshub-item-title {
+  color: #f1f5f9;
+}
+
+body.dark-mode .newshub-item-time {
+  color: #94a3b8;
+}
+
+body.dark-mode .newshub-footer {
+  background: #18181b;
+  border-top-color: #27272a;
+}
+
+body.dark-mode .newshub-subscribe-btn {
+  background: #ffffff;
+  color: #000000;
+}
+
+body.dark-mode .newshub-subscribe-btn:hover {
+  background: #e2e8f0;
+}
+
+body.dark-mode .newshub-subscribe-btn.subscribed {
+  background: #22c55e;
+  color: #ffffff;
+}
+
 /* ==========================================================================
    Section Title Standard Header
    ========================================================================== */
@@ -1316,8 +1590,8 @@ body.dark-mode .mahtari-ad-banner-box {
 }
 
 .section-indicator {
-  width: 5px;
-  height: 28px;
+  width: 7px;
+  height: 34px;
   background-color: var(--primary-red);
   border-radius: 2px;
   display: inline-block;
@@ -1536,19 +1810,20 @@ body.dark-mode .ws-pill-more-btn:hover {
 
 .web-story-card {
   position: relative;
-  border-radius: var(--border-radius-md);
+  aspect-ratio: 9 / 16;
+  border-radius: 6px;
   overflow: hidden;
-  padding-top: 177.78%;
-  /* 9:16 Aspect Ratio */
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
   background-color: #1e293b;
   display: block;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  text-decoration: none;
 }
 
 .web-story-card:hover {
   transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
 }
 
 .web-story-bg {
@@ -1557,34 +1832,31 @@ body.dark-mode .ws-pill-more-btn:hover {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.4s ease;
+  transition: transform 0.35s ease;
 }
 
 .web-story-card:hover .web-story-bg {
-  transform: scale(1.06);
+  transform: scale(1.03);
 }
 
 .web-story-frosted-cap {
   position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: 8px;
-  padding: 7px 9px;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  padding: 8px 10px;
   border-radius: 6px;
   background: rgba(0, 0, 0, 0.62);
   color: #ffffff;
-  font-family: var(--font-primary, 'Mukta', sans-serif);
-  font-size: 13px;
+  font-family: var(--hdr-font, 'Noto Sans Devanagari', 'Segoe UI', Arial, sans-serif);
+  font-size: 15px;
   font-weight: 700;
-  line-height: 1.28;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  line-height: 1.25;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
   z-index: 2;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  word-break: break-word;
 }
 
 .web-stories-bottom-ad-wrap {
@@ -1953,55 +2225,10 @@ body.dark-mode .black-more-pill {
 
 /* ==========================================================================
     Section: राज्य (State News - Left Vertical Tabs + 2x2 Grid + Compact Column)
-    Screenshot match: media_1794573255425_d1beb6e9.jpg
+    Screenshot match: media_1795966707139_1f041c24.jpg
     ========================================================================== */
 .state-section-container {
   margin-bottom: 38px;
-}
-
-.state-main-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
-}
-
-.state-header-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 30px;
-  font-weight: 800;
-  color: var(--text-heading);
-  margin: 0;
-}
-
-.state-red-bar {
-  color: var(--primary-red);
-  font-size: 34px;
-  font-weight: 900;
-  line-height: 1;
-}
-
-.state-more-btn {
-  background: #000000;
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
-  padding: 4px 14px;
-  border-radius: 12px;
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: opacity 0.2s ease;
-}
-
-.state-more-btn:hover {
-  opacity: 0.85;
-}
-
-body.dark-mode .state-more-btn {
-  background: #334155;
 }
 
 .state-layout-row {
@@ -2012,28 +2239,33 @@ body.dark-mode .state-more-btn {
 
 @media (min-width: 1024px) {
   .state-layout-row {
-    grid-template-columns: 130px 1fr;
-    gap: 24px;
+    grid-template-columns: 140px 1fr;
+    gap: 36px;
   }
 }
 
 /* Left Vertical State Tab Menu */
 .state-sidebar-tabs {
-  border-right: 1px solid var(--border-color);
-  padding-right: 10px;
+  border-right: none;
+  padding-right: 0;
+}
+
+.state-tab-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 @media (max-width: 1023px) {
   .state-sidebar-tabs {
-    border-right: none;
     border-bottom: 1px solid var(--border-color);
     padding-bottom: 8px;
   }
 
   .state-tab-list {
-    display: flex;
+    flex-direction: row;
     overflow-x: auto;
-    gap: 8px;
+    gap: 12px;
     scrollbar-width: none;
   }
 
@@ -2042,42 +2274,52 @@ body.dark-mode .state-more-btn {
   }
 }
 
-.state-tab-list {
-  display: flex;
-  flex-direction: column;
+.state-tab-button {
+  display: inline-flex;
+  align-items: center;
   gap: 6px;
+  padding: 2px 0;
+  background: none;
+  border: none;
+  font-family: NotoSanslatin, 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 22px;
+  color: #555555;
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+  transition: color 0.15s ease;
 }
 
-.state-tab-button {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 6px 8px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-heading);
-  border-radius: 4px;
-  text-align: left;
-  transition: all 0.15s ease;
+body.dark-mode .state-tab-button {
+  color: #94a3b8;
 }
 
 .state-tab-button:hover {
-  background: var(--bg-hover);
   color: var(--primary-red);
 }
 
 .state-tab-button.active {
-  font-weight: 800;
-  color: var(--text-heading);
+  font-weight: 700;
+  color: #000000e6;
 }
 
-.tab-active-arrow {
-  font-size: 12px;
-  color: #000000;
+body.dark-mode .state-tab-button.active {
+  color: #ffffff;
 }
 
-body.dark-mode .tab-active-arrow {
+.tab-active-arrow-svg {
+  display: inline-block;
+  width: 9px;
+  height: 12px;
+  margin-left: 6px;
+  flex-shrink: 0;
+  color: #000000e6;
+  vertical-align: middle;
+}
+
+body.dark-mode .tab-active-arrow-svg {
   color: #ffffff;
 }
 
@@ -2088,23 +2330,24 @@ body.dark-mode .tab-active-arrow {
   gap: 20px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 900px) {
   .state-content-grid {
     grid-template-columns: 2fr 1fr;
-    gap: 22px;
+    gap: 28px;
   }
 }
 
 .state-cards-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 20px;
 }
 
-@media (min-width: 540px) {
+@media (min-width: 560px) {
   .state-cards-grid {
     grid-template-columns: 1fr 1fr;
-    gap: 16px;
+    column-gap: 28px;
+    row-gap: 26px;
   }
 }
 
@@ -2116,11 +2359,11 @@ body.dark-mode .tab-active-arrow {
 .state-card-thumb-wrap {
   position: relative;
   width: 100%;
-  padding-top: 56.25%;
+  aspect-ratio: 16 / 9;
   border-radius: 4px;
   overflow: hidden;
   background-color: var(--bg-secondary);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .state-card-thumb-wrap img {
@@ -2139,15 +2382,16 @@ body.dark-mode .tab-active-arrow {
 
 .state-card-title {
   font-family: 'Mukta', 'Noto Sans Devanagari', 'Mangal', sans-serif;
-  font-size: 18.5px;
+  font-size: 16px;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.35;
   color: var(--text-heading);
-  margin-bottom: 4px;
+  margin-bottom: 6px;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  min-height: 42px;
 }
 
 .state-lead-card:hover .state-card-title a {
@@ -2156,39 +2400,50 @@ body.dark-mode .tab-active-arrow {
 
 .state-card-meta {
   font-family: 'Roboto', 'Noto Sans', Arial, sans-serif;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 400;
+  color: #64748b;
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
 }
 
-/* State Compact Column (Far Right) */
+body.dark-mode .state-card-meta {
+  color: #94a3b8;
+}
+
+.state-meta-bullet {
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* State Compact Column (Far Right, stacked at top) */
 .state-compact-col {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
+  justify-content: flex-start;
+  gap: 0;
 }
 
 .state-compact-story {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  padding-bottom: 12px;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
   border-bottom: 1px solid var(--border-color);
 }
 
 .state-compact-story:last-child {
   border-bottom: none;
   padding-bottom: 0;
+  margin-bottom: 0;
 }
 
 .state-compact-thumb {
-  width: 74px;
-  min-width: 74px;
-  height: 52px;
+  width: 92px;
+  min-width: 92px;
+  aspect-ratio: 4 / 3;
   border-radius: 4px;
   overflow: hidden;
   background-color: var(--bg-secondary);
@@ -2199,6 +2454,11 @@ body.dark-mode .tab-active-arrow {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.state-compact-story:hover .state-compact-thumb img {
+  transform: scale(1.04);
 }
 
 .state-compact-body {
@@ -2208,11 +2468,11 @@ body.dark-mode .tab-active-arrow {
 
 .state-compact-title {
   font-family: 'Mukta', 'Noto Sans Devanagari', 'Mangal', sans-serif;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.35;
   color: var(--text-heading);
-  margin-bottom: 4px;
+  margin-bottom: 6px;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -2994,7 +3254,7 @@ body.dark-mode .footer-big-logo {
   grid-template-columns: repeat(2, 1fr);
   gap: 24px;
   margin-bottom: 40px;
-  max-width: 980px;
+  max-width: 1040px;
   margin-left: auto;
   margin-right: auto;
 }
@@ -3007,7 +3267,7 @@ body.dark-mode .footer-big-logo {
 
 @media (min-width: 1024px) {
   .footer-directory-grid {
-    grid-template-columns: 190px repeat(5, 1fr);
+    grid-template-columns: 190px repeat(4, 1fr);
     gap: 24px;
   }
 }
@@ -3041,7 +3301,7 @@ body.dark-mode .footer-big-logo {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-bottom: 16px;
+  margin-bottom: 0;
 }
 
 .social-row {
@@ -3656,7 +3916,7 @@ body.dark-mode .taza-bottom-divider {
 }
 
 .article-page-wrapper .center-container {
-  max-width: 1172px;
+  max-width: var(--max-content-width);
 }
 
 .article-top-ad {
@@ -3998,7 +4258,7 @@ body.dark-mode .taza-bottom-divider {
 }
 
 .article-body-content {
-  max-width: 1172px;
+  max-width: var(--max-content-width);
   margin-top: 22px;
   color: var(--text-main, var(--article-ink));
   font-size: 18px;
@@ -4235,7 +4495,7 @@ body.dark-mode .sidebar-ad-box {
 
 @media (max-width: 1023px) {
   .article-page-wrapper .center-container {
-    max-width: var(--max-content-width, 1172px);
+    max-width: var(--max-content-width);
   }
 
   .article-layout-grid {
@@ -4450,10 +4710,12 @@ body.dark-mode .sidebar-ad-box {
   -webkit-backdrop-filter: blur(2px);
   z-index: 2;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  word-break: break-word;
   display: -webkit-box;
-  -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
   overflow: hidden;
+  max-height: calc(100% - 20px);
 }
 
 .ws-page-wrapper .more {

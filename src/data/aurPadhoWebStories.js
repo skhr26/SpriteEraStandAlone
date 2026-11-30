@@ -5,6 +5,14 @@
 
 export const aurPadhoWebStoriesList = [
   {
+    id: "black-wedding-outfits-styling-ideas-rrs05",
+    slug: "black-wedding-outfits-styling-ideas-rrs05",
+    headline: "Black Wedding Outfits: शादी में ब्लैक पहनना है तो इन तरीकों से बनाएं अपना लुक सबसे खास",
+    gradient: "linear-gradient(160deg, #1f1f1f, #3b3b3b)",
+    imageUrl: "/assets/ws-black-wedding.jpg",
+    url: "/ampstories/web-stories/black-wedding-outfits-styling-ideas-rrs05"
+  },
+  {
     id: "work-is-underway-on-5-new-tata-suvs-nexon-to-the-safari-ev-arrive-by-2027-srs13",
     slug: "work-is-underway-on-5-new-tata-suvs-nexon-to-the-safari-ev-arrive-by-2027-srs13",
     headline: "Tata की 5 नई SUVs पर चल रहा काम, Nexon से लेकर Safari EV तक 2027 में होगी एंट्री",

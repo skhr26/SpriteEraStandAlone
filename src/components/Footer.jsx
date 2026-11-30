@@ -9,8 +9,6 @@ import {
   WhatsAppCircleIcon,
   InstagramCircleIcon,
   GoogleNewsCircleIcon,
-  AppleIcon,
-  GooglePlayIcon
 } from './SocialIcons';
 import { footerNavSections, footerLegalLinks } from '../data/navigation';
 
@@ -19,56 +17,51 @@ export default function Footer() {
     <footer className="navbharat-site-footer" data-testid="footer">
       <div className="center-container">
 
-        {/* 0. Top Crisp Dark Divider Line (Matching user reference) */}
+        {/* 0. Top Crisp Dark Divider Line */}
         <div className="footer-top-divider"></div>
 
-        {/* 1. Centered Large Navbharat Logo (Matching media_1794729423429_1c7dc249.png) */}
+        {/* 1. Centered Large Navbharat Logo */}
         <div className="footer-brand-logo-wrap">
           <Link to="/" className="footer-brand-link" aria-label="Navbharat Home">
             <img src="/assets/logo.png" alt="नवभारत" className="footer-big-logo" />
           </Link>
         </div>
 
-        {/* 2. Directory Grid: 6 Columns matching screenshot */}
+        {/* 2. Directory Grid: 6 Columns matching layout */}
         <div className="footer-directory-grid">
 
-          {/* Column 1: 'फॉलो करें' with 7 Circular Social Icons & App Store Badges */}
+          {/* Column 1: 'फॉलो करें' with 7 Circular Social Icons (routed dynamically via /social/:platform) */}
           <div className="footer-col follow-col">
             <h4 className="footer-col-heading">फॉलो करें</h4>
 
-            {/* 7 Social Circles */}
             <div className="footer-social-matrix">
               <div className="social-row">
-                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" title="X"><XCircleIcon size={26} /></a>
-                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" title="YouTube"><YouTubeCircleIcon size={26} /></a>
-                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" title="Facebook"><FacebookCircleIcon size={26} /></a>
+                <Link to="/social/twitter" target="_blank" rel="noopener noreferrer" title="X (Twitter)" aria-label="X (Twitter)">
+                  <XCircleIcon size={26} />
+                </Link>
+                <Link to="/social/youtube" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube">
+                  <YouTubeCircleIcon size={26} />
+                </Link>
+                <Link to="/social/facebook" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook">
+                  <FacebookCircleIcon size={26} />
+                </Link>
               </div>
               <div className="social-row">
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" title="LinkedIn"><LinkedInCircleIcon size={26} /></a>
-                <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" title="WhatsApp"><WhatsAppCircleIcon size={26} /></a>
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" title="Instagram"><InstagramCircleIcon size={26} /></a>
+                <Link to="/social/linkedin" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+                  <LinkedInCircleIcon size={26} />
+                </Link>
+                <Link to="/social/whatsapp" target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="WhatsApp">
+                  <WhatsAppCircleIcon size={26} />
+                </Link>
+                <Link to="/social/instagram" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram">
+                  <InstagramCircleIcon size={26} />
+                </Link>
               </div>
               <div className="social-row">
-                <a href="https://news.google.com" target="_blank" rel="noopener noreferrer" title="Google News"><GoogleNewsCircleIcon size={26} /></a>
+                <Link to="/social/googlenews" target="_blank" rel="noopener noreferrer" title="Google News" aria-label="Google News">
+                  <GoogleNewsCircleIcon size={26} />
+                </Link>
               </div>
-            </div>
-
-            {/* App Store & Google Play Download Buttons */}
-            <div className="footer-store-buttons">
-              <a href="#" className="store-pill-btn">
-
-                <div className="store-btn-text">
-                  <span className="store-sub">Download on the</span>
-                  <span className="store-name">App Store</span>
-                </div>
-              </a>
-              <a href="#" className="store-pill-btn">
-                <GooglePlayIcon size={16} />
-                <div className="store-btn-text">
-                  <span className="store-sub">GET IT ON</span>
-                  <span className="store-name">Google Play</span>
-                </div>
-              </a>
             </div>
           </div>
 
@@ -104,7 +97,7 @@ export default function Footer() {
 
         </div>
 
-        {/* 5. Bottom Legal Links & Copyright Bar */}
+        {/* 3. Bottom Legal Links */}
         <div className="footer-legal-bar">
           <ul className="footer-legal-list">
             {footerLegalLinks.map((item, idx) => (
@@ -114,12 +107,6 @@ export default function Footer() {
               </React.Fragment>
             ))}
           </ul>
-
-          {/* Copyright & Powered By Credits */}
-          <div className="footer-copyright-row">
-            <span className="copyright-text">© Copyright Navbharat Live 2026 All rights reserved.</span>
-            <span className="powered-by-text">Powered by Quintype</span>
-          </div>
         </div>
 
       </div>

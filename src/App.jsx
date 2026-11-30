@@ -12,6 +12,7 @@ import WebStoryViewerPage from './pages/WebStoryViewerPage';
 import CricketArticlePage from './pages/CricketArticlePage';
 import { pathToCategory } from './data/routeMap';
 import Videodetail from './pages/VideoDetail';
+import SocialRedirect from './pages/SocialRedirect';
 
 const WEB_STORY_LISTING_PATHS = new Set([
   '/ampstories/web-stories',
@@ -44,7 +45,9 @@ function ScrollToTop() {
   const { pathname, search } = useLocation();
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    if (document.documentElement) document.documentElement.scrollTop = 0;
+    if (document.body) document.body.scrollTop = 0;
   }, [pathname, search]);
 
   return null;
@@ -113,10 +116,12 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
 
+          {/* Dynamic Social Media Routing */}
+          <Route path="/social/:platform" element={<SocialRedirect />} />
+
           <Route path="/aur-padho" element={<AurPadhoPage />} />
           <Route path="/aurpadho" element={<AurPadhoPage />} />
           <Route path="/taazakhabar" element={<AurPadhoPage />} />
-
 
           <Route path="/videodetail" element={<Videodetail />} />
           <Route path="/videodetail/:id" element={<Videodetail />} />
