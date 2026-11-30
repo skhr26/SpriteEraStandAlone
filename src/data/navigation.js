@@ -107,7 +107,7 @@ export const footerNavSections = [
       { name: "देश", href: "#india" },
       { name: "विदेश", href: "#world" },
       { name: "खेल", href: "#sports" },
-      { name: "लाइफस्टाइल", href: "#lifestyle" },
+      { name: "लाइफ़स्टाइल", href: "#lifestyle" },
       { name: "बिज़नेस", href: "#business" },
       { name: "वेब स्टोरीज़", href: "#webstories" }
     ]
@@ -151,7 +151,8 @@ export const footerNavSections = [
   {
     title: "Group Site",
     links: [
-
+      { name: "ई-पेपर हिंदी", href: "https://epaper.navbharatlive.com/", external: true },
+      { name: "ई-पेपर मराठी", href: "https://epaper.navarashtra.com/", external: true },
       { name: "मराठी समाचार", href: "https://navarashtra.com/", external: true }
     ]
   }

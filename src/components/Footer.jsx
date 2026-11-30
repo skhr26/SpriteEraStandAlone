@@ -9,6 +9,8 @@ import {
   WhatsAppCircleIcon,
   InstagramCircleIcon,
   GoogleNewsCircleIcon,
+  AppleIcon,
+  GooglePlayIcon,
 } from './SocialIcons';
 import { footerNavSections, footerLegalLinks } from '../data/navigation';
 
@@ -16,9 +18,6 @@ export default function Footer() {
   return (
     <footer className="navbharat-site-footer" data-testid="footer">
       <div className="center-container">
-
-        {/* 0. Top Crisp Dark Divider Line */}
-        <div className="footer-top-divider"></div>
 
         {/* 1. Centered Large Navbharat Logo */}
         <div className="footer-brand-logo-wrap">
@@ -30,7 +29,7 @@ export default function Footer() {
         {/* 2. Directory Grid: 6 Columns matching layout */}
         <div className="footer-directory-grid">
 
-          {/* Column 1: 'फॉलो करें' with 7 Circular Social Icons (routed dynamically via /social/:platform) */}
+          {/* Column 1: 'फॉलो करें' with 7 Circular Social Icons & App Store Badges */}
           <div className="footer-col follow-col">
             <h4 className="footer-col-heading">फॉलो करें</h4>
 
@@ -62,6 +61,24 @@ export default function Footer() {
                   <GoogleNewsCircleIcon size={26} />
                 </Link>
               </div>
+            </div>
+
+            {/* App Store & Google Play Download Buttons */}
+            <div className="footer-store-buttons">
+              <a href="https://apps.apple.com" target="_blank" rel="noopener noreferrer" className="store-pill-btn" aria-label="Download on the App Store">
+                <AppleIcon size={18} />
+                <div className="store-btn-text">
+                  <span className="store-sub">Download on the</span>
+                  <span className="store-name">App Store</span>
+                </div>
+              </a>
+              <a href="https://play.google.com" target="_blank" rel="noopener noreferrer" className="store-pill-btn" aria-label="GET IT ON Google Play">
+                <GooglePlayIcon size={16} />
+                <div className="store-btn-text">
+                  <span className="store-sub">GET IT ON</span>
+                  <span className="store-name">Google Play</span>
+                </div>
+              </a>
             </div>
           </div>
 
@@ -107,6 +124,12 @@ export default function Footer() {
               </React.Fragment>
             ))}
           </ul>
+
+          {/* Copyright & Powered By Credits */}
+          <div className="footer-copyright-row">
+            <span className="copyright-text">© Copyright Navbharat Live 2026 All rights reserved.</span>
+            <span className="powered-by-text">Powered by Quintype</span>
+          </div>
         </div>
 
       </div>
