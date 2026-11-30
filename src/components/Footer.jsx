@@ -1,7 +1,15 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { getRouteForCategory } from '../data/routeMap';
-import { socialMediaLinks } from '../data/social';
+import {
+  XCircleIcon,
+  YouTubeCircleIcon,
+  FacebookCircleIcon,
+  LinkedInCircleIcon,
+  WhatsAppCircleIcon,
+  InstagramCircleIcon,
+  GoogleNewsCircleIcon
+} from './SocialIcons';
 import { footerNavSections, footerLegalLinks } from '../data/navigation';
 
 export default function Footer() {
@@ -19,70 +27,45 @@ export default function Footer() {
           </Link>
         </div>
 
-        {/* 2. Directory Grid: 5 Columns (Follow Us + 4 Categories) */}
+        {/* 2. Directory Grid: 6 Columns matching layout */}
         <div className="footer-directory-grid">
-          
-          {/* Column 1: 'फॉलो करें' with 7 Circular Social Icons from social.js */}
+
+          {/* Column 1: 'फॉलो करें' with 7 Circular Social Icons (routed dynamically via /social/:platform) */}
           <div className="footer-col follow-col">
             <h4 className="footer-col-heading">फॉलो करें</h4>
-            
-            {/* 7 Social Circles mapped dynamically from social.js */}
+
             <div className="footer-social-matrix">
               <div className="social-row">
-                {socialMediaLinks.slice(0, 3).map((item) => {
-                  const IconComp = item.FooterIcon || item.Icon;
-                  return (
-                    <a 
-                      key={item.id} 
-                      href={item.url || item.href || item.fallbackUrl} 
-                      target="_blank" 
-                      rel="noopener noreferrer" 
-                      title={item.title || item.name}
-                      aria-label={item.title || item.name}
-                    >
-                      {IconComp && <IconComp size={26} />}
-                    </a>
-                  );
-                })}
+                <Link to="/social/twitter" target="_blank" rel="noopener noreferrer" title="X (Twitter)" aria-label="X (Twitter)">
+                  <XCircleIcon size={26} />
+                </Link>
+                <Link to="/social/youtube" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube">
+                  <YouTubeCircleIcon size={26} />
+                </Link>
+                <Link to="/social/facebook" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook">
+                  <FacebookCircleIcon size={26} />
+                </Link>
               </div>
               <div className="social-row">
-                {socialMediaLinks.slice(3, 6).map((item) => {
-                  const IconComp = item.FooterIcon || item.Icon;
-                  return (
-                    <a 
-                      key={item.id} 
-                      href={item.url || item.href || item.fallbackUrl} 
-                      target="_blank" 
-                      rel="noopener noreferrer" 
-                      title={item.title || item.name}
-                      aria-label={item.title || item.name}
-                    >
-                      {IconComp && <IconComp size={26} />}
-                    </a>
-                  );
-                })}
+                <Link to="/social/linkedin" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+                  <LinkedInCircleIcon size={26} />
+                </Link>
+                <Link to="/social/whatsapp" target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="WhatsApp">
+                  <WhatsAppCircleIcon size={26} />
+                </Link>
+                <Link to="/social/instagram" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram">
+                  <InstagramCircleIcon size={26} />
+                </Link>
               </div>
               <div className="social-row">
-                {socialMediaLinks.slice(6, 7).map((item) => {
-                  const IconComp = item.FooterIcon || item.Icon;
-                  return (
-                    <a 
-                      key={item.id} 
-                      href={item.url || item.href || item.fallbackUrl} 
-                      target="_blank" 
-                      rel="noopener noreferrer" 
-                      title={item.title || item.name}
-                      aria-label={item.title || item.name}
-                    >
-                      {IconComp && <IconComp size={26} />}
-                    </a>
-                  );
-                })}
+                <Link to="/social/googlenews" target="_blank" rel="noopener noreferrer" title="Google News" aria-label="Google News">
+                  <GoogleNewsCircleIcon size={26} />
+                </Link>
               </div>
             </div>
           </div>
 
-          {/* Columns 2 to 5: Section, States, Maharashtra, More */}
+          {/* Columns 2 to 6: Section, States, Maharashtra, More, Group Site */}
           {footerNavSections.map((sec, idx) => (
             <div key={idx} className="footer-col">
               <h4 className="footer-col-heading">{sec.title}</h4>
@@ -93,7 +76,7 @@ export default function Footer() {
                   return (
                     <li key={lIdx}>
                       {link.external ? (
-                        <a 
+                        <a
                           href={link.href}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -114,7 +97,7 @@ export default function Footer() {
 
         </div>
 
-        {/* 5. Bottom Legal Links (Without Copyright & Quintype row) */}
+        {/* 3. Bottom Legal Links */}
         <div className="footer-legal-bar">
           <ul className="footer-legal-list">
             {footerLegalLinks.map((item, idx) => (
