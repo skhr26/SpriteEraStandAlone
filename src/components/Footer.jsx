@@ -9,8 +9,6 @@ import {
   WhatsAppCircleIcon,
   InstagramCircleIcon,
   GoogleNewsCircleIcon,
-  AppleIcon,
-  GooglePlayIcon,
 } from './SocialIcons';
 import { footerNavSections, footerLegalLinks } from '../data/navigation';
 
@@ -61,24 +59,6 @@ export default function Footer() {
                   <GoogleNewsCircleIcon size={26} />
                 </Link>
               </div>
-            </div>
-
-            {/* App Store & Google Play Download Buttons */}
-            <div className="footer-store-buttons">
-              <a href="https://apps.apple.com" target="_blank" rel="noopener noreferrer" className="store-pill-btn" aria-label="Download on the App Store">
-                <AppleIcon size={18} />
-                <div className="store-btn-text">
-                  <span className="store-sub">Download on the</span>
-                  <span className="store-name">App Store</span>
-                </div>
-              </a>
-              <a href="https://play.google.com" target="_blank" rel="noopener noreferrer" className="store-pill-btn" aria-label="GET IT ON Google Play">
-                <GooglePlayIcon size={16} />
-                <div className="store-btn-text">
-                  <span className="store-sub">GET IT ON</span>
-                  <span className="store-name">Google Play</span>
-                </div>
-              </a>
             </div>
           </div>
 

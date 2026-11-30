@@ -3263,7 +3263,7 @@ body.dark-mode .footer-big-logo {
 
 @media (min-width: 1024px) {
   .footer-directory-grid {
-    grid-template-columns: 185px repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 32px;
   }
 }
