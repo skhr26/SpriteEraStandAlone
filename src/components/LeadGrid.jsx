@@ -1,22 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { api } from '../services/api';
-import { useApi } from '../hooks/useApi';
+import { 
+  heroLeadStory, 
+  col1CompactStories, 
+  col2Stories, 
+  col3Stories 
+} from '../data/lead';
 import MahtariAd from './MahtariAd';
 
-export default function LeadGrid({ data: propData, mahtariAd }) {
-  const hasExternalData = propData !== undefined;
-  const { data: fetchedData } = useApi((signal) => api.getLeadSection(signal), null, [], !hasExternalData);
-  const data = hasExternalData ? propData : fetchedData;
-  const heroLeadStory = data?.heroLeadStory;
-  const col1CompactStories = data?.col1CompactStories || [];
-  const col2Stories = data?.col2Stories || [];
-  const col3Stories = data?.col3Stories || [];
-
-  if (!heroLeadStory) {
-    return null;
-  }
-
+export default function LeadGrid() {
   return (
     <section className="lead-section-wrapper" aria-label="Lead News Stories">
       <div className="center-container">
@@ -102,7 +94,7 @@ export default function LeadGrid({ data: propData, mahtariAd }) {
             
             {/* Sponsored Mahtari Vandan Ad */}
             <div className="col3-ad-container">
-              <MahtariAd adData={mahtariAd} />
+              <MahtariAd />
             </div>
 
             {/* 3 Compact Stories (Title LEFT, Thumb RIGHT) */}

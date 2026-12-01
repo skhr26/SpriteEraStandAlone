@@ -1,40 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { api } from '../services/api';
-import { useApi } from '../hooks/useApi';
+import { statesList, stateNewsData } from '../data/stateNews';
 import { getRouteForCategory } from '../data/routeMap';
 
-export default function StateNews({ data: propData }) {
-  const hasExternalData = propData !== undefined;
+export default function StateNews() {
   const [activeTab, setActiveTab] = useState('maharashtra');
-  const { data: fetchedOverview } = useApi(
-    (signal) => api.getStatesOverview(signal),
-    null,
-    [],
-    !hasExternalData
-  );
-  const statesOverview = hasExternalData ? propData : fetchedOverview;
-  const [stateCache, setStateCache] = useState({});
-
-  const statesList = statesOverview?.statesList || [];
-
-  useEffect(() => {
-    if (statesOverview?.stateNewsData) {
-      setStateCache(statesOverview.stateNewsData);
-    }
-  }, [statesOverview]);
-
-  const handleTabChange = async (stateId) => {
-    setActiveTab(stateId);
-    try {
-      const freshStateData = await api.getStateNewsById(stateId);
-      setStateCache((prev) => ({ ...prev, [stateId]: freshStateData }));
-    } catch {
-      // Keep cached data if network call fails
-    }
-  };
-
-  const currentState = stateCache[activeTab] || stateCache.maharashtra || { cards: [], compact: [], name: 'महाराष्ट्र' };
+  const currentState = stateNewsData[activeTab] || stateNewsData.maharashtra;
 
   return (
     <section className="state-section-container" aria-label="राज्य विशेष समाचार">
@@ -68,7 +39,7 @@ export default function StateNews({ data: propData }) {
                   <li key={state.id} className="state-tab-item">
                     <button
                       className={`state-tab-button ${isActive ? 'active' : ''}`}
-                      onClick={() => handleTabChange(state.id)}
+                      onClick={() => setActiveTab(state.id)}
                     >
                       <span className="state-tab-name">{state.name}</span>
                       {isActive && (

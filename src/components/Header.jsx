@@ -11,25 +11,39 @@ import {
 } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
 import { SiGooglenews } from 'react-icons/si';
-import { useNavigation } from '../context/NavigationContext';
+import { navCategories, moreMenuItems } from '../data/navigation';
 import { getRouteForCategory, getCategoryFromPath } from '../data/routeMap';
 
-const SOCIAL_ICON_MAP = {
-  x: FaXTwitter,
-  twitter: FaXTwitter,
-  youtube: FaYoutube,
-  facebook: FaFacebookF,
-  linkedin: FaLinkedinIn,
-  whatsapp: FaWhatsapp,
-  instagram: FaInstagram,
-  googlenews: SiGooglenews,
-};
+const socials = [
+  { id: 'twitter', title: 'X (Twitter)', href: '/social/twitter', bg: '#000000', Icon: FaXTwitter, size: 15 },
+  { id: 'youtube', title: 'YouTube', href: '/social/youtube', bg: '#ff0000', Icon: FaYoutube, size: 18 },
+  { id: 'facebook', title: 'Facebook', href: '/social/facebook', bg: '#1877f2', Icon: FaFacebookF, size: 15 },
+  { id: 'linkedin', title: 'LinkedIn', href: '/social/linkedin', bg: '#0a66c2', Icon: FaLinkedinIn, size: 15 },
+  { id: 'whatsapp', title: 'WhatsApp', href: '/social/whatsapp', bg: '#25d366', Icon: FaWhatsapp, size: 18 },
+  {
+    id: 'instagram',
+    title: 'Instagram',
+    href: '/social/instagram',
+    bg: 'linear-gradient(135deg, #f58529 0%, #dd2a7b 50%, #8134af 100%)',
+    Icon: FaInstagram,
+    size: 17,
+  },
+  {
+    id: 'googlenews',
+    title: 'Google News',
+    href: '/social/googlenews',
+    bg: '#e8f0fe',
+    Icon: SiGooglenews,
+    size: 16,
+    color: '#4285f4',
+    className: 'gnews',
+  },
+];
 
 export default function Header({ darkMode, setDarkMode, activePage, setActivePage, onNavigateToHome, onNavigateToLatest, onOpenDrawer }) {
   const location = useLocation();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const { navCategories, moreMenuItems, socialLinks } = useNavigation();
   const currentCategory = getCategoryFromPath(location.pathname, searchParams.get('category'));
   const isHome = location.pathname === "/";
 
@@ -145,24 +159,20 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
             </a>
 
             <div className="custom-social-circles">
-              {socialLinks.map(({ id, key, title, bg, size, color, className }) => {
-                const Icon = SOCIAL_ICON_MAP[id] || SOCIAL_ICON_MAP[key] || FaXTwitter;
-                const href = `/social/${id === 'x' ? 'twitter' : id}`;
-                return (
-                  <Link
-                    key={title}
-                    to={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title={title}
-                    aria-label={title}
-                    className={`soc-circle ${className || ''}`}
-                    style={{ background: bg, color: color || '#fff' }}
-                  >
-                    <Icon size={size} />
-                  </Link>
-                );
-              })}
+              {socials.map(({ title, href, bg, Icon, size, color, className }) => (
+                <Link
+                  key={title}
+                  to={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={title}
+                  aria-label={title}
+                  className={`soc-circle ${className || ''}`}
+                  style={{ background: bg, color: color || '#fff' }}
+                >
+                  <Icon size={size} />
+                </Link>
+              ))}
             </div>
           </div>
         </div>

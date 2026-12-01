@@ -1,12 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { api } from '../services/api';
-import { useApi } from '../hooks/useApi';
+import { dharmData } from '../data/dharm';
 
-export default function DharmSection({ data: propData }) {
-  const hasExternalData = propData !== undefined;
-  const { data: fetchedData } = useApi((signal) => api.getDharmNews(signal), [], [], !hasExternalData);
-  const dharmData = (hasExternalData ? propData : fetchedData) || [];
+export default function DharmSection() {
   const topRow = dharmData.slice(0, 3);
   const bottomRow = dharmData.slice(3, 5);
 

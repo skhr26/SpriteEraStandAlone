@@ -1,14 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight, Play } from 'lucide-react';
-import { api } from '../services/api';
-import { useApi } from '../hooks/useApi';
+import { viralStories } from '../data/viral';
 
-export default function ViralNews({ data: propData }) {
-  const hasExternalData = propData !== undefined;
-  const { data: fetchedData } = useApi((signal) => api.getViralNews(signal), [], [], !hasExternalData);
-  const viralStories = (hasExternalData ? propData : fetchedData) || [];
-
+export default function ViralNews() {
   return (
     <section className="news-grid-section" id="viral-news-section" aria-label="Viral News Grid">
       <div className="center-container">

@@ -1,25 +1,13 @@
 import React, { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import { api } from '../services/api';
+import { getSocialUrl } from '../data/social';
 
 export default function SocialRedirect() {
   const { platform } = useParams();
 
   useEffect(() => {
-    const controller = new AbortController();
-    api
-      .getSocialPlatform(platform, controller.signal)
-      .then((item) => {
-        const targetUrl = item?.url || item?.fallbackUrl || '/';
-        window.location.replace(targetUrl);
-      })
-      .catch((err) => {
-        if (err.name !== 'AbortError') {
-          window.location.replace('/');
-        }
-      });
-
-    return () => controller.abort();
+    const targetUrl = getSocialUrl(platform);
+    window.location.replace(targetUrl);
   }, [platform]);
 
   return (

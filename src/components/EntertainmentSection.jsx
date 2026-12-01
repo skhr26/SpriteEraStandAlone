@@ -1,13 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { api } from '../services/api';
-import { useApi } from '../hooks/useApi';
+import { entertainmentData } from '../data/entertainment';
 
-export default function EntertainmentSection({ data: propData }) {
-  const hasExternalData = propData !== undefined;
-  const { data: fetchedData } = useApi((signal) => api.getEntertainmentNews(signal), [], [], !hasExternalData);
-  const entertainmentData = (hasExternalData ? propData : fetchedData) || [];
-
+export default function EntertainmentSection() {
   return (
     <section className="entertainment-section" aria-label="मनोरंजन">
       <div className="center-container">

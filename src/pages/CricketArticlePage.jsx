@@ -13,9 +13,13 @@ import { FaXTwitter } from 'react-icons/fa6';
 import { IoMdArrowForward } from 'react-icons/io';
 import { MdSportsCricket } from 'react-icons/md';
 import { Sparkles } from 'lucide-react';
-import { api } from '../services/api';
-import { useApi } from '../hooks/useApi';
-import { getCategoryFromPath } from '../data/routeMap';
+import { 
+  cricketArticleData, 
+  relatedArticles,
+  astroArticleData,
+  astroRelatedArticles
+} from '../data/cricketArticle';
+import { getCategoryFromPath, getRouteForCategory } from '../data/routeMap';
 
 function ShareButtons({ className = '' }) {
   return (
@@ -32,7 +36,7 @@ function ShareButtons({ className = '' }) {
 
 export default function CricketArticlePage() {
   const location = useLocation();
-  const { category, subSection, slug, stateSlug, citySlug } = useParams();
+  const { category, subSection, stateSlug, citySlug } = useParams();
 
   const isAstro = category === 'astro' || 
                   category === 'rashifal' || 
@@ -45,30 +49,13 @@ export default function CricketArticlePage() {
 
   const isCricket = !isAstro && (category === 'cricket' || category === 'sports' || location.pathname.includes('/sports') || location.pathname.includes('/cricket') || (!category && !stateSlug));
 
-  const articleType = isAstro ? 'astro' : 'cricket';
-  const { data } = useApi(
-    (signal) => api.getArticleDetail(articleType, slug || '', signal),
-    null,
-    [articleType, slug]
-  );
-
-  const article = data?.article;
-  const currentRelatedArticles = data?.relatedArticles || [];
+  const article = isAstro ? astroArticleData : cricketArticleData;
+  const currentRelatedArticles = isAstro ? astroRelatedArticles : relatedArticles;
 
   useEffect(() => {
-    if (article?.headline) {
-      document.title = `${article.headline} | नवभारत`;
-    }
+    document.title = `${article.headline} | नवभारत`;
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [article?.headline, location.pathname]);
-
-  if (!article) {
-    return (
-      <div className="article-page-wrapper">
-        <div className="center-container" style={{ padding: '40px 20px', minHeight: '60vh' }} />
-      </div>
-    );
-  }
+  }, [article.headline, location.pathname]);
 
   // Dynamic breadcrumb generation matching exact URL hierarchy
   const renderBreadcrumb = () => {

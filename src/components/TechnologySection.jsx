@@ -1,13 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { api } from '../services/api';
-import { useApi } from '../hooks/useApi';
+import { technologyData } from '../data/technology';
 
-export default function TechnologySection({ data: propData }) {
-  const hasExternalData = propData !== undefined;
-  const { data: fetchedData } = useApi((signal) => api.getTechnologyNews(signal), [], [], !hasExternalData);
-  const technologyData = (hasExternalData ? propData : fetchedData) || [];
-
+export default function TechnologySection() {
   return (
     <section className="technology-section" aria-label="टेक्नॉलजी">
       <div className="center-container">

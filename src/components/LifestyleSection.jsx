@@ -1,13 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { api } from '../services/api';
-import { useApi } from '../hooks/useApi';
+import { lifestyleData } from '../data/lifestyle';
 
-export default function LifestyleSection({ data: propData }) {
-  const hasExternalData = propData !== undefined;
-  const { data: fetchedData } = useApi((signal) => api.getLifestyleNews(signal), [], [], !hasExternalData);
-  const lifestyleData = (hasExternalData ? propData : fetchedData) || [];
-
+export default function LifestyleSection() {
   return (
     <section className="lifestyle-section" aria-label="लाइफस्टाइल">
       <div className="center-container">

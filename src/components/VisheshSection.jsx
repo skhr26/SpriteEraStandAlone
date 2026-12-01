@@ -1,13 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { api } from '../services/api';
-import { useApi } from '../hooks/useApi';
+import { visheshData } from '../data/vishesh';
 
-export default function VisheshSection({ data: propData }) {
-  const hasExternalData = propData !== undefined;
-  const { data: fetchedData } = useApi((signal) => api.getVisheshNews(signal), [], [], !hasExternalData);
-  const visheshData = (hasExternalData ? propData : fetchedData) || [];
-
+export default function VisheshSection() {
   return (
     <section className="vishesh-section" aria-label="नवभारत विशेष">
       <div className="center-container">

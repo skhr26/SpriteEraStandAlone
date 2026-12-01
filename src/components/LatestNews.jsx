@@ -1,13 +1,8 @@
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
-import { api } from '../services/api';
-import { useApi } from '../hooks/useApi';
+import { latestStories } from '../data/latest';
 
-export default function LatestNews({ data: propData }) {
-  const hasExternalData = propData !== undefined;
-  const { data: fetchedData } = useApi((signal) => api.getLatestNews(signal), [], [], !hasExternalData);
-  const latestStories = (hasExternalData ? propData : fetchedData) || [];
-
+export default function LatestNews() {
   return (
     <section
       className="news-grid-section"

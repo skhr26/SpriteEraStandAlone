@@ -1,13 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { api } from '../services/api';
-import { useApi } from '../hooks/useApi';
+import { careerData } from '../data/career';
 
-export default function CareerSection({ data: propData }) {
-  const hasExternalData = propData !== undefined;
-  const { data: fetchedData } = useApi((signal) => api.getCareerNews(signal), [], [], !hasExternalData);
-  const careerData = (hasExternalData ? propData : fetchedData) || [];
-
+export default function CareerSection() {
   return (
     <section className="career-section-container" aria-label="करियर">
       <div className="center-container">

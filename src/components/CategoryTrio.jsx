@@ -1,14 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { api } from '../services/api';
-import { useApi } from '../hooks/useApi';
+import { categoryTrioData } from '../data/categoryTrio';
 import { getRouteForCategory } from '../data/routeMap';
 
-export default function CategoryTrio({ data: propData }) {
-  const hasExternalData = propData !== undefined;
-  const { data: fetchedData } = useApi((signal) => api.getCategoryTrio(signal), [], [], !hasExternalData);
-  const categoryTrioData = (hasExternalData ? propData : fetchedData) || [];
-
+export default function CategoryTrio() {
   return (
     <section className="category-trio-section" aria-label="बिज़नेस, खेल और क्राइम">
       <div className="center-container">
