@@ -135,6 +135,7 @@ ul {
 .center-container {
   width: 100%;
   max-width: var(--max-content-width);
+  margin: 25px;
   margin-left: auto;
   margin-right: auto;
   padding-left: var(--container-padding);
@@ -1319,6 +1320,7 @@ body.dark-mode .mahtari-ad-banner-box {
     opacity: 0;
     transform: translateY(12px) scale(0.97);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -3003,7 +3005,7 @@ body.dark-mode .video-section-grey-wrap {
    Screenshot match: Navbharat Times reference
    ========================================================================== */
 .photo-section {
-  margin-bottom: 0;
+  margin-bottom: 30px;
 }
 
 .photo-section-dark-strip {
