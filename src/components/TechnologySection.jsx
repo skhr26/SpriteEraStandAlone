@@ -1,8 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { technologyData } from '../data/technology';
+import { api } from '../services/api';
+import { useApi } from '../hooks/useApi';
 
 export default function TechnologySection() {
+  const { data: technologyData } = useApi((signal) => api.getTechnologyNews(signal), [], []);
+
   return (
     <section className="technology-section" aria-label="टेक्नॉलजी">
       <div className="center-container">

@@ -1,13 +1,15 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Bell, X, Check } from 'lucide-react';
-import { newsHubData } from '../data/newsHub';
+import { api } from '../services/api';
+import { useApi } from '../hooks/useApi';
 
 export default function NotificationBell() {
   const [isOpen, setIsOpen] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
   const [isSubscribed, setIsSubscribed] = useState(false);
   const popupRef = useRef(null);
+  const { data: newsHubData } = useApi((signal) => api.getNotifications(signal), [], []);
 
   // Toggle popup
   const toggleOpen = () => {

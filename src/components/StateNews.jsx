@@ -1,11 +1,33 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { statesList, stateNewsData } from '../data/stateNews';
+import { api } from '../services/api';
+import { useApi } from '../hooks/useApi';
 import { getRouteForCategory } from '../data/routeMap';
 
 export default function StateNews() {
   const [activeTab, setActiveTab] = useState('maharashtra');
-  const currentState = stateNewsData[activeTab] || stateNewsData.maharashtra;
+  const { data: statesOverview } = useApi((signal) => api.getStatesOverview(signal), null, []);
+  const [stateCache, setStateCache] = useState({});
+
+  const statesList = statesOverview?.statesList || [];
+
+  useEffect(() => {
+    if (statesOverview?.stateNewsData) {
+      setStateCache(statesOverview.stateNewsData);
+    }
+  }, [statesOverview]);
+
+  const handleTabChange = async (stateId) => {
+    setActiveTab(stateId);
+    try {
+      const freshStateData = await api.getStateNewsById(stateId);
+      setStateCache((prev) => ({ ...prev, [stateId]: freshStateData }));
+    } catch {
+      // Keep cached data if network call fails
+    }
+  };
+
+  const currentState = stateCache[activeTab] || stateCache.maharashtra || { cards: [], compact: [], name: 'महाराष्ट्र' };
 
   return (
     <section className="state-section-container" aria-label="राज्य विशेष समाचार">
@@ -39,7 +61,7 @@ export default function StateNews() {
                   <li key={state.id} className="state-tab-item">
                     <button
                       className={`state-tab-button ${isActive ? 'active' : ''}`}
-                      onClick={() => setActiveTab(state.id)}
+                      onClick={() => handleTabChange(state.id)}
                     >
                       <span className="state-tab-name">{state.name}</span>
                       {isActive && (

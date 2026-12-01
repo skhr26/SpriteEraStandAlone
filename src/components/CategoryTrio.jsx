@@ -1,9 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { categoryTrioData } from '../data/categoryTrio';
+import { api } from '../services/api';
+import { useApi } from '../hooks/useApi';
 import { getRouteForCategory } from '../data/routeMap';
 
 export default function CategoryTrio() {
+  const { data: categoryTrioData } = useApi((signal) => api.getCategoryTrio(signal), [], []);
+
   return (
     <section className="category-trio-section" aria-label="बिज़नेस, खेल और क्राइम">
       <div className="center-container">

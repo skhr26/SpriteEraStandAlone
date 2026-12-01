@@ -1,18 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { getCategoryFromPath } from '../data/routeMap';
-import {
-  aurPadhoLeadFeatured,
-  aurPadhoLeadCol1List,
-  aurPadhoLeadCol2List,
-  aurPadhoLeadCol3List,
-  aurPadhoGridArticles,
-  astroLeadFeatured,
-  astroLeadCol1List,
-  astroLeadCol2List,
-  astroLeadCol3List,
-  astroGridArticles,
-} from '../data/aurPadho';
+import { api } from '../services/api';
+import { useApi } from '../hooks/useApi';
 
 const INITIAL_VISIBLE_COUNT = 9;
 const LOAD_MORE_COUNT = 6;
@@ -23,22 +13,6 @@ const ASTRO_TITLES = new Set([
   'पंचांग',
   'अंकज्योतिष',
 ]);
-
-const NEWS_PAGE_DATA = {
-  leadFeatured: aurPadhoLeadFeatured,
-  leadCol1List: aurPadhoLeadCol1List,
-  leadCol2List: aurPadhoLeadCol2List,
-  leadCol3List: aurPadhoLeadCol3List,
-  gridArticles: aurPadhoGridArticles,
-};
-
-const ASTRO_PAGE_DATA = {
-  leadFeatured: astroLeadFeatured,
-  leadCol1List: astroLeadCol1List,
-  leadCol2List: astroLeadCol2List,
-  leadCol3List: astroLeadCol3List,
-  gridArticles: astroGridArticles,
-};
 
 function handleImageError(event) {
   event.currentTarget.onerror = null;
@@ -74,8 +48,19 @@ export default function AurPadhoPage() {
     pathname.startsWith('/astro') ||
     pathname.includes('rashifal') ||
     pathname.includes('panchang');
-  const { leadFeatured, leadCol1List, leadCol2List, leadCol3List, gridArticles } =
-    isAstro ? ASTRO_PAGE_DATA : NEWS_PAGE_DATA;
+
+  const feedType = isAstro ? 'astro' : 'news';
+  const { data: pageData } = useApi(
+    (signal) => api.getAurPadhoFeed(feedType, signal),
+    null,
+    [feedType]
+  );
+
+  const leadFeatured = pageData?.leadFeatured;
+  const leadCol1List = pageData?.leadCol1List || [];
+  const leadCol2List = pageData?.leadCol2List || [];
+  const leadCol3List = pageData?.leadCol3List || [];
+  const gridArticles = pageData?.gridArticles || [];
 
   useEffect(() => {
     document.title = `${categoryTitle} - Navbharat Live`;
@@ -89,6 +74,19 @@ export default function AurPadhoPage() {
   // If visiting Web Stories, route directly to the dedicated Web Stories page
   if (categoryTitle === 'वेब स्टोरीज़' || categoryTitle === 'वेब स्टोरीज' || routePath.includes('web-stories')) {
     return <Navigate to="/ampstories/web-stories" replace />;
+  }
+
+  if (!leadFeatured) {
+    return (
+      <div className="taza-khabar-page" data-testid="aur-padho-page">
+        <div className="center-container taza-header-container">
+          <h1 className="taza-main-title">
+            <span className="taza-red-accent">|</span>
+            <span>{categoryTitle}</span>
+          </h1>
+        </div>
+      </div>
+    );
   }
 
   const handleLoadMore = () => {

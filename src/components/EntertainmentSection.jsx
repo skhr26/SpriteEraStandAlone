@@ -1,8 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { entertainmentData } from '../data/entertainment';
+import { api } from '../services/api';
+import { useApi } from '../hooks/useApi';
 
 export default function EntertainmentSection() {
+  const { data: entertainmentData } = useApi((signal) => api.getEntertainmentNews(signal), [], []);
+
   return (
     <section className="entertainment-section" aria-label="मनोरंजन">
       <div className="center-container">

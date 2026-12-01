@@ -1,8 +1,11 @@
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
-import { latestStories } from '../data/latest';
+import { api } from '../services/api';
+import { useApi } from '../hooks/useApi';
 
 export default function LatestNews() {
+  const { data: latestStories } = useApi((signal) => api.getLatestNews(signal), [], []);
+
   return (
     <section
       className="news-grid-section"

@@ -10,9 +10,10 @@ import {
   InstagramCircleIcon,
   GoogleNewsCircleIcon,
 } from './SocialIcons';
-import { footerNavSections, footerLegalLinks } from '../data/navigation';
+import { useNavigation } from '../context/NavigationContext';
 
 export default function Footer() {
+  const { footerNavSections, footerLegalLinks } = useNavigation();
   return (
     <footer className="navbharat-site-footer" data-testid="footer">
       <div className="center-container">

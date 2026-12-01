@@ -1,8 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { visheshData } from '../data/vishesh';
+import { api } from '../services/api';
+import { useApi } from '../hooks/useApi';
 
 export default function VisheshSection() {
+  const { data: visheshData } = useApi((signal) => api.getVisheshNews(signal), [], []);
+
   return (
     <section className="vishesh-section" aria-label="नवभारत विशेष">
       <div className="center-container">

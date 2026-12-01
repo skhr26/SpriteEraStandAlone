@@ -1,10 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { dharmData } from '../data/dharm';
+import { api } from '../services/api';
+import { useApi } from '../hooks/useApi';
 
 export default function DharmSection() {
-  const topRow = dharmData.slice(0, 3);
-  const bottomRow = dharmData.slice(3, 5);
+  const { data: dharmData } = useApi((signal) => api.getDharmNews(signal), [], []);
+  const topRow = (dharmData || []).slice(0, 3);
+  const bottomRow = (dharmData || []).slice(3, 5);
 
   return (
     <section className="dharm-section" aria-label="धर्म">

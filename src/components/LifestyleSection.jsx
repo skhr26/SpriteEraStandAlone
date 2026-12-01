@@ -1,8 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { lifestyleData } from '../data/lifestyle';
+import { api } from '../services/api';
+import { useApi } from '../hooks/useApi';
 
 export default function LifestyleSection() {
+  const { data: lifestyleData } = useApi((signal) => api.getLifestyleNews(signal), [], []);
+
   return (
     <section className="lifestyle-section" aria-label="लाइफस्टाइल">
       <div className="center-container">
