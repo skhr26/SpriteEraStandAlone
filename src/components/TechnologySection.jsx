@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom';
 import { api } from '../services/api';
 import { useApi } from '../hooks/useApi';
 
-export default function TechnologySection() {
-  const { data: technologyData } = useApi((signal) => api.getTechnologyNews(signal), [], []);
+export default function TechnologySection({ data: propData }) {
+  const hasExternalData = propData !== undefined;
+  const { data: fetchedData } = useApi((signal) => api.getTechnologyNews(signal), [], [], !hasExternalData);
+  const technologyData = (hasExternalData ? propData : fetchedData) || [];
 
   return (
     <section className="technology-section" aria-label="टेक्नॉलजी">

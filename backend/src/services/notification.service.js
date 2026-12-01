@@ -1,5 +1,5 @@
-import { newsHubData } from '../data/newsHub.data.js';
+import { contentStore } from '../data/contentStore.data.js';
 
 export function getNotificationsList() {
-  return newsHubData;
+  return contentStore.notifications;
 }

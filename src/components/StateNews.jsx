@@ -4,9 +4,16 @@ import { api } from '../services/api';
 import { useApi } from '../hooks/useApi';
 import { getRouteForCategory } from '../data/routeMap';
 
-export default function StateNews() {
+export default function StateNews({ data: propData }) {
+  const hasExternalData = propData !== undefined;
   const [activeTab, setActiveTab] = useState('maharashtra');
-  const { data: statesOverview } = useApi((signal) => api.getStatesOverview(signal), null, []);
+  const { data: fetchedOverview } = useApi(
+    (signal) => api.getStatesOverview(signal),
+    null,
+    [],
+    !hasExternalData
+  );
+  const statesOverview = hasExternalData ? propData : fetchedOverview;
   const [stateCache, setStateCache] = useState({});
 
   const statesList = statesOverview?.statesList || [];

@@ -3,10 +3,12 @@ import { Link } from 'react-router-dom';
 import { api } from '../services/api';
 import { useApi } from '../hooks/useApi';
 
-export default function DharmSection() {
-  const { data: dharmData } = useApi((signal) => api.getDharmNews(signal), [], []);
-  const topRow = (dharmData || []).slice(0, 3);
-  const bottomRow = (dharmData || []).slice(3, 5);
+export default function DharmSection({ data: propData }) {
+  const hasExternalData = propData !== undefined;
+  const { data: fetchedData } = useApi((signal) => api.getDharmNews(signal), [], [], !hasExternalData);
+  const dharmData = (hasExternalData ? propData : fetchedData) || [];
+  const topRow = dharmData.slice(0, 3);
+  const bottomRow = dharmData.slice(3, 5);
 
   return (
     <section className="dharm-section" aria-label="धर्म">

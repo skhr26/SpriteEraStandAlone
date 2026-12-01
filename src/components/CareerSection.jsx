@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom';
 import { api } from '../services/api';
 import { useApi } from '../hooks/useApi';
 
-export default function CareerSection() {
-  const { data: careerData } = useApi((signal) => api.getCareerNews(signal), [], []);
+export default function CareerSection({ data: propData }) {
+  const hasExternalData = propData !== undefined;
+  const { data: fetchedData } = useApi((signal) => api.getCareerNews(signal), [], [], !hasExternalData);
+  const careerData = (hasExternalData ? propData : fetchedData) || [];
 
   return (
     <section className="career-section-container" aria-label="करियर">

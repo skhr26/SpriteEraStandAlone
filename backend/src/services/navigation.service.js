@@ -1,23 +1,10 @@
-import {
-  navCategories,
-  moreMenuItems,
-  breakingNewsTicker,
-  trendingTags,
-  footerNavSections,
-  footerLegalLinks,
-} from '../data/navigation.data.js';
-import { socialMediaLinks } from '../data/social.data.js';
+import { contentStore } from '../data/contentStore.data.js';
 import { ApiError } from '../utils/ApiError.js';
 
 export function getAllNavigationData() {
   return {
-    navCategories,
-    moreMenuItems,
-    breakingNewsTicker,
-    trendingTags,
-    footerNavSections,
-    footerLegalLinks,
-    socialLinks: socialMediaLinks,
+    ...contentStore.navigation,
+    socialLinks: contentStore.social,
   };
 }
 
@@ -26,7 +13,7 @@ export function getSocialPlatformById(platformId) {
     throw new ApiError(400, 'Social platform identifier is required');
   }
   const clean = String(platformId).toLowerCase().trim();
-  const match = socialMediaLinks.find(
+  const match = contentStore.social.find(
     (s) =>
       s.id === clean ||
       s.key === clean ||

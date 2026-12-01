@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom';
 import { api } from '../services/api';
 import { useApi } from '../hooks/useApi';
 
-export default function LifestyleSection() {
-  const { data: lifestyleData } = useApi((signal) => api.getLifestyleNews(signal), [], []);
+export default function LifestyleSection({ data: propData }) {
+  const hasExternalData = propData !== undefined;
+  const { data: fetchedData } = useApi((signal) => api.getLifestyleNews(signal), [], [], !hasExternalData);
+  const lifestyleData = (hasExternalData ? propData : fetchedData) || [];
 
   return (
     <section className="lifestyle-section" aria-label="लाइफस्टाइल">

@@ -4,8 +4,10 @@ import { api } from '../services/api';
 import { useApi } from '../hooks/useApi';
 import MahtariAd from './MahtariAd';
 
-export default function LeadGrid() {
-  const { data } = useApi((signal) => api.getLeadSection(signal), null, []);
+export default function LeadGrid({ data: propData, mahtariAd }) {
+  const hasExternalData = propData !== undefined;
+  const { data: fetchedData } = useApi((signal) => api.getLeadSection(signal), null, [], !hasExternalData);
+  const data = hasExternalData ? propData : fetchedData;
   const heroLeadStory = data?.heroLeadStory;
   const col1CompactStories = data?.col1CompactStories || [];
   const col2Stories = data?.col2Stories || [];
@@ -100,7 +102,7 @@ export default function LeadGrid() {
             
             {/* Sponsored Mahtari Vandan Ad */}
             <div className="col3-ad-container">
-              <MahtariAd />
+              <MahtariAd adData={mahtariAd} />
             </div>
 
             {/* 3 Compact Stories (Title LEFT, Thumb RIGHT) */}

@@ -1,81 +1,61 @@
-import {
-  heroLeadStory,
-  col1CompactStories,
-  col2Stories,
-  col3Stories,
-  latestStories,
-  viralStories,
-  categoryTrioData,
-  dharmData,
-  visheshData,
-  entertainmentData,
-  careerData,
-  lifestyleData,
-  technologyData,
-  adsData,
-} from '../data/sections.data.js';
+import { contentStore } from '../data/contentStore.data.js';
 
 export function getLeadSectionData() {
-  return {
-    heroLeadStory,
-    col1CompactStories,
-    col2Stories,
-    col3Stories,
-  };
+  return contentStore.lead;
 }
 
 export function getLatestNewsData() {
-  return latestStories;
+  return contentStore.latest;
 }
 
 export function getViralNewsData() {
-  return viralStories;
+  return contentStore.viral;
 }
 
 export function getCategoryTrioData() {
-  return categoryTrioData;
+  return contentStore['category-trio'];
 }
 
 export function getDharmSectionData() {
-  return dharmData;
+  return contentStore.dharm;
 }
 
 export function getVisheshSectionData() {
-  return visheshData;
+  return contentStore.vishesh;
 }
 
 export function getEntertainmentSectionData() {
-  return entertainmentData;
+  return contentStore.entertainment;
 }
 
 export function getCareerSectionData() {
-  return careerData;
+  return contentStore.career;
 }
 
 export function getLifestyleSectionData() {
-  return lifestyleData;
+  return contentStore.lifestyle;
 }
 
 export function getTechnologySectionData() {
-  return technologyData;
+  return contentStore.technology;
 }
 
 export function getAdsData() {
-  return adsData;
+  return contentStore.ads;
 }
 
 export function getHomeFeedBundle() {
   return {
-    lead: getLeadSectionData(),
-    latest: latestStories,
-    viral: viralStories,
-    categoryTrio: categoryTrioData,
-    dharm: dharmData,
-    vishesh: visheshData,
-    entertainment: entertainmentData,
-    career: careerData,
-    lifestyle: lifestyleData,
-    technology: technologyData,
-    ads: adsData,
+    lead: contentStore.lead,
+    latest: contentStore.latest,
+    viral: contentStore.viral,
+    categoryTrio: contentStore['category-trio'],
+    dharm: contentStore.dharm,
+    vishesh: contentStore.vishesh,
+    entertainment: contentStore.entertainment,
+    career: contentStore.career,
+    lifestyle: contentStore.lifestyle,
+    technology: contentStore.technology,
+    ads: contentStore.ads,
   };
 }

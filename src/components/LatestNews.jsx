@@ -3,8 +3,10 @@ import { ChevronRight } from 'lucide-react';
 import { api } from '../services/api';
 import { useApi } from '../hooks/useApi';
 
-export default function LatestNews() {
-  const { data: latestStories } = useApi((signal) => api.getLatestNews(signal), [], []);
+export default function LatestNews({ data: propData }) {
+  const hasExternalData = propData !== undefined;
+  const { data: fetchedData } = useApi((signal) => api.getLatestNews(signal), [], [], !hasExternalData);
+  const latestStories = (hasExternalData ? propData : fetchedData) || [];
 
   return (
     <section

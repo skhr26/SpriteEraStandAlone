@@ -4,8 +4,10 @@ import { api } from '../services/api';
 import { useApi } from '../hooks/useApi';
 import { getRouteForCategory } from '../data/routeMap';
 
-export default function CategoryTrio() {
-  const { data: categoryTrioData } = useApi((signal) => api.getCategoryTrio(signal), [], []);
+export default function CategoryTrio({ data: propData }) {
+  const hasExternalData = propData !== undefined;
+  const { data: fetchedData } = useApi((signal) => api.getCategoryTrio(signal), [], [], !hasExternalData);
+  const categoryTrioData = (hasExternalData ? propData : fetchedData) || [];
 
   return (
     <section className="category-trio-section" aria-label="बिज़नेस, खेल और क्राइम">

@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom';
 import { api } from '../services/api';
 import { useApi } from '../hooks/useApi';
 
-export default function VisheshSection() {
-  const { data: visheshData } = useApi((signal) => api.getVisheshNews(signal), [], []);
+export default function VisheshSection({ data: propData }) {
+  const hasExternalData = propData !== undefined;
+  const { data: fetchedData } = useApi((signal) => api.getVisheshNews(signal), [], [], !hasExternalData);
+  const visheshData = (hasExternalData ? propData : fetchedData) || [];
 
   return (
     <section className="vishesh-section" aria-label="नवभारत विशेष">

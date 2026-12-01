@@ -4,8 +4,10 @@ import { ChevronRight, Play } from 'lucide-react';
 import { api } from '../services/api';
 import { useApi } from '../hooks/useApi';
 
-export default function ViralNews() {
-  const { data: viralStories } = useApi((signal) => api.getViralNews(signal), [], []);
+export default function ViralNews({ data: propData }) {
+  const hasExternalData = propData !== undefined;
+  const { data: fetchedData } = useApi((signal) => api.getViralNews(signal), [], [], !hasExternalData);
+  const viralStories = (hasExternalData ? propData : fetchedData) || [];
 
   return (
     <section className="news-grid-section" id="viral-news-section" aria-label="Viral News Grid">

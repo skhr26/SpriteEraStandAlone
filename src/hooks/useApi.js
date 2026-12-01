@@ -1,11 +1,16 @@
 import { useEffect, useState } from 'react';
 
-export function useApi(fetcher, initialData = null, deps = []) {
+export function useApi(fetcher, initialData = null, deps = [], enabled = true) {
   const [data, setData] = useState(initialData);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(Boolean(enabled));
   const [error, setError] = useState(null);
 
   useEffect(() => {
+    if (!enabled) {
+      setLoading(false);
+      return undefined;
+    }
+
     const controller = new AbortController();
     let isMounted = true;
 
@@ -31,7 +36,7 @@ export function useApi(fetcher, initialData = null, deps = []) {
       controller.abort();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, deps);
+  }, [enabled, ...deps]);
 
   return { data, loading, error };
 }

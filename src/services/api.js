@@ -26,6 +26,16 @@ async function request(endpoint, options = {}) {
 }
 
 export const api = {
+  // Unified category-based endpoints (e.g., categories = ['dharm', 'career'])
+  getAvailableCategories: (signal) => request('/content/categories', { signal }),
+  getContentByCategories: (categories = [], signal) => {
+    const query = Array.isArray(categories) ? categories.join(',') : categories;
+    return request(`/content?categories=${encodeURIComponent(query)}`, { signal });
+  },
+  getContentByCategory: (category, signal) =>
+    request(`/content/${encodeURIComponent(category)}`, { signal }),
+
+  // Domain-specific endpoints
   getNavigation: (signal) => request('/navigation', { signal }),
   getSocialPlatform: (platform, signal) =>
     request(`/navigation/social/${encodeURIComponent(platform)}`, { signal }),
@@ -43,7 +53,7 @@ export const api = {
   getAds: (signal) => request('/home/ads', { signal }),
   getStatesOverview: (signal) => request('/states', { signal }),
   getStateNewsById: (stateId, signal) =>
-    request(`/states/${encodeURIComponent(stateId)}`, { signal }),
+    request(`/content/states?stateId=${encodeURIComponent(stateId)}`, { signal }),
   getAurPadhoFeed: (type = 'news', signal) =>
     request(`/categories/aur-padho?type=${encodeURIComponent(type)}`, { signal }),
   getArticleDetail: (type = 'cricket', slug = '', signal) => {

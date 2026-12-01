@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom';
 import { api } from '../services/api';
 import { useApi } from '../hooks/useApi';
 
-export default function EntertainmentSection() {
-  const { data: entertainmentData } = useApi((signal) => api.getEntertainmentNews(signal), [], []);
+export default function EntertainmentSection({ data: propData }) {
+  const hasExternalData = propData !== undefined;
+  const { data: fetchedData } = useApi((signal) => api.getEntertainmentNews(signal), [], [], !hasExternalData);
+  const entertainmentData = (hasExternalData ? propData : fetchedData) || [];
 
   return (
     <section className="entertainment-section" aria-label="मनोरंजन">
