@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Marquee from 'react-fast-marquee';
-import { breakingNewsTicker } from '../data/navigation';
+import newsApi from '../api/newsApi';
+import { useApiQuery } from '../hooks/useApiQuery';
 
 function getTickerLink(text) {
   if (text.includes("दरगाह-राघोपुर")) return "/state/bihar/patna-raghopur-bidupur-6-lane-bridge-features";
@@ -14,8 +15,14 @@ function getTickerLink(text) {
 
 export default function BreakingTicker() {
   const location = useLocation();
-  const isWebStoriesListing = location.pathname.includes('web-stories') || 
-                              location.pathname.includes('webstories') || 
+  const { data: navData } = useApiQuery(newsApi.getNavigation, []);
+  const { data: adsData } = useApiQuery(newsApi.getAds, []);
+
+  const breakingNewsTicker = navData?.breakingNewsTicker || [];
+  const leaderboardAd = adsData?.leaderboard;
+
+  const isWebStoriesListing = location.pathname.includes('web-stories') ||
+                              location.pathname.includes('webstories') ||
                               location.pathname.includes('ampstories');
 
   return (
@@ -27,20 +34,22 @@ export default function BreakingTicker() {
             ब्रेकिंग न्यूज़
           </div>
           <div className="stream-ticker-track">
-            <Marquee
-              speed={65}
-              pauseOnHover={true}
-              gradient={false}
-              autoFill={true}
-              className="stream-ticker-marquee"
-            >
-              {breakingNewsTicker.map((text, idx) => (
-                <span key={idx} className="stream-ticker-segment">
-                  <span className="ticker-pipe">|</span>
-                  <Link to={getTickerLink(text)} className="ticker-link">{text}</Link>
-                </span>
-              ))}
-            </Marquee>
+            {breakingNewsTicker.length > 0 && (
+              <Marquee
+                speed={65}
+                pauseOnHover={true}
+                gradient={false}
+                autoFill={true}
+                className="stream-ticker-marquee"
+              >
+                {breakingNewsTicker.map((text, idx) => (
+                  <span key={idx} className="stream-ticker-segment">
+                    <span className="ticker-pipe">|</span>
+                    <Link to={getTickerLink(text)} className="ticker-link">{text}</Link>
+                  </span>
+                ))}
+              </Marquee>
+            )}
           </div>
         </div>
       </div>
@@ -50,9 +59,9 @@ export default function BreakingTicker() {
         <div className="center-container leaderboard-ad-section">
           <div className="leaderboard-ad-wrapper">
             <div className="leaderboard-ad-box">
-              <img 
-                src="/assets/google-ad-banner.jpg" 
-                alt="Google Ads - More than clicks, your search ads start instant conversations" 
+              <img
+                src={leaderboardAd?.imageUrl || '/assets/google-ad-banner.jpg'}
+                alt={leaderboardAd?.alt || 'Google Ads - More than clicks, your search ads start instant conversations'}
                 className="google-ad-banner-img"
               />
             </div>

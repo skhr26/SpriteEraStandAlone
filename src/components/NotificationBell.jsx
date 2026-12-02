@@ -1,9 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Bell, X, Check } from 'lucide-react';
-import { newsHubData } from '../data/newsHub';
+import newsApi from '../api/newsApi';
+import { useApiQuery } from '../hooks/useApiQuery';
 
 export default function NotificationBell() {
+  const { data: notificationsData } = useApiQuery(newsApi.getNotifications, []);
+  const newsHubData = Array.isArray(notificationsData) ? notificationsData : [];
   const [isOpen, setIsOpen] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
   const [isSubscribed, setIsSubscribed] = useState(false);

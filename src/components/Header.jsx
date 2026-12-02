@@ -11,34 +11,19 @@ import {
 } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
 import { SiGooglenews } from 'react-icons/si';
-import { navCategories, moreMenuItems } from '../data/navigation';
 import { getRouteForCategory, getCategoryFromPath } from '../data/routeMap';
+import newsApi from '../api/newsApi';
+import { useApiQuery } from '../hooks/useApiQuery';
 
-const socials = [
-  { id: 'twitter', title: 'X (Twitter)', href: '/social/twitter', bg: '#000000', Icon: FaXTwitter, size: 15 },
-  { id: 'youtube', title: 'YouTube', href: '/social/youtube', bg: '#ff0000', Icon: FaYoutube, size: 18 },
-  { id: 'facebook', title: 'Facebook', href: '/social/facebook', bg: '#1877f2', Icon: FaFacebookF, size: 15 },
-  { id: 'linkedin', title: 'LinkedIn', href: '/social/linkedin', bg: '#0a66c2', Icon: FaLinkedinIn, size: 15 },
-  { id: 'whatsapp', title: 'WhatsApp', href: '/social/whatsapp', bg: '#25d366', Icon: FaWhatsapp, size: 18 },
-  {
-    id: 'instagram',
-    title: 'Instagram',
-    href: '/social/instagram',
-    bg: 'linear-gradient(135deg, #f58529 0%, #dd2a7b 50%, #8134af 100%)',
-    Icon: FaInstagram,
-    size: 17,
-  },
-  {
-    id: 'googlenews',
-    title: 'Google News',
-    href: '/social/googlenews',
-    bg: '#e8f0fe',
-    Icon: SiGooglenews,
-    size: 16,
-    color: '#4285f4',
-    className: 'gnews',
-  },
-];
+const SOCIAL_ICON_MAP = {
+  x: FaXTwitter,
+  youtube: FaYoutube,
+  facebook: FaFacebookF,
+  linkedin: FaLinkedinIn,
+  whatsapp: FaWhatsapp,
+  instagram: FaInstagram,
+  googlenews: SiGooglenews,
+};
 
 export default function Header({ darkMode, setDarkMode, activePage, setActivePage, onNavigateToHome, onNavigateToLatest, onOpenDrawer }) {
   const location = useLocation();
@@ -46,6 +31,15 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
   const [searchParams] = useSearchParams();
   const currentCategory = getCategoryFromPath(location.pathname, searchParams.get('category'));
   const isHome = location.pathname === "/";
+
+  const { data: navData } = useApiQuery(newsApi.getNavigation, []);
+  const navCategories = navData?.navCategories || [];
+  const moreMenuItems = navData?.moreMenuItems || [];
+  const socials = (navData?.socialLinks || []).map((item) => ({
+    ...item,
+    href: `/social/${item.id === 'x' ? 'twitter' : item.id}`,
+    Icon: SOCIAL_ICON_MAP[item.id] || FaXTwitter,
+  }));
 
   const [dateStr, setDateStr] = useState('');
   const [timeStr, setTimeStr] = useState('');
