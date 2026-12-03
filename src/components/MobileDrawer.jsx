@@ -1,10 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { X } from 'lucide-react';
-import { navCategories } from '../data/navigation';
 import { getRouteForCategory } from '../data/routeMap';
+import newsApi from '../api/newsApi';
+import { useApiQuery } from '../hooks/useApiQuery';
 
 export default function MobileDrawer({ isOpen, onClose }) {
+  const { data: navData } = useApiQuery(newsApi.getNavigation, []);
+  const navCategories = navData?.navCategories || [];
   return (
     <>
       <div

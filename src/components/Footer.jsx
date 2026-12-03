@@ -10,9 +10,14 @@ import {
   InstagramCircleIcon,
   GoogleNewsCircleIcon,
 } from './SocialIcons';
-import { footerNavSections, footerLegalLinks } from '../data/navigation';
+import newsApi from '../api/newsApi';
+import { useApiQuery } from '../hooks/useApiQuery';
 
 export default function Footer() {
+  const { data: navData } = useApiQuery(newsApi.getNavigation, []);
+  const footerNavSections = navData?.footerNavSections || [];
+  const footerLegalLinks = navData?.footerLegalLinks || [];
+
   return (
     <footer className="navbharat-site-footer" data-testid="footer">
       <div className="center-container">
