@@ -1,12 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Bell, X, Check } from 'lucide-react';
-import newsApi from '../api/newsApi';
-import { useApiQuery } from '../hooks/useApiQuery';
-
-export default function NotificationBell() {
-  const { data: notificationsData } = useApiQuery(newsApi.getNotifications, []);
-  const newsHubData = Array.isArray(notificationsData) ? notificationsData : [];
+export default function NotificationBell({ notifications = [] }) {
+  const newsHubData = Array.isArray(notifications) ? notifications : [];
   const [isOpen, setIsOpen] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
   const [isSubscribed, setIsSubscribed] = useState(false);
@@ -63,7 +59,7 @@ export default function NotificationBell() {
       {!hasInteracted && <span className="bell-new-tag">NEW</span>}
 
       {/* Floating Bell Button */}
-      <button 
+      <button
         className={`floating-notification-bell ${isOpen ? 'active' : ''}`}
         onClick={toggleOpen}
         aria-label="न्यूज़ हब और सूचनाएं"
@@ -80,10 +76,10 @@ export default function NotificationBell() {
           <div className="newshub-header">
             <div className="newshub-header-text">
               <h3 className="newshub-title">News Hub</h3>
-              <span className="newshub-subtitle">Powered by <u>iZooto</u></span>
+
             </div>
-            <button 
-              className="newshub-close-btn" 
+            <button
+              className="newshub-close-btn"
               onClick={handleClose}
               aria-label="Close News Hub"
               title="बंद करें"
@@ -95,16 +91,16 @@ export default function NotificationBell() {
           {/* News Items List */}
           <div className="newshub-list">
             {newsHubData.map((item) => (
-              <Link 
-                key={item.id} 
-                to={item.url} 
+              <Link
+                key={item.id}
+                to={item.url}
                 className="newshub-item"
                 onClick={handleClose}
               >
                 <div className="newshub-thumb-wrap">
-                  <img 
-                    src={item.imageUrl} 
-                    alt={item.headline} 
+                  <img
+                    src={item.imageUrl}
+                    alt={item.headline}
                     loading="lazy"
                     onError={(e) => { e.currentTarget.src = '/assets/placeholder.svg'; }}
                   />
@@ -119,7 +115,7 @@ export default function NotificationBell() {
 
           {/* Bottom Action Footer */}
           <div className="newshub-footer">
-            <button 
+            <button
               className={`newshub-subscribe-btn ${isSubscribed ? 'subscribed' : ''}`}
               onClick={handleSubscribe}
             >

@@ -1,12 +1,8 @@
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
-import SectionStatus from './SectionStatus';
-import newsApi from '../api/newsApi';
-import { useApiQuery } from '../hooks/useApiQuery';
 
-export default function LatestNews() {
-  const { data, loading, error, refetch } = useApiQuery(newsApi.getLatestSection, []);
-  const latestStories = Array.isArray(data) ? data : [];
+export default function LatestNews({ stories = [] }) {
+  const latestStories = Array.isArray(stories) ? stories : [];
 
   return (
     <section
@@ -31,45 +27,41 @@ export default function LatestNews() {
           </Link>
         </div>
 
-        {(loading || error) ? (
-          <SectionStatus loading={loading} error={error} onRetry={refetch} label="ताजा खबर" />
-        ) : (
-          <div className="four-col-grid" data-slot="latest-news-grid">
-            {latestStories.map((story) => (
-              <article key={story.id} className="news-card-v" data-slot="news-card">
-                <Link
-                  to={story.url || '/latest-news'}
-                  className="card-img-wrap"
-                  title={story.headline}
-                  aria-label={story.headline}
-                >
-                  <img
-                    src={story.imageUrl}
-                    alt={story.headline}
-                    loading="lazy"
-                    onError={(event) => {
-                      event.currentTarget.src = '/assets/placeholder.svg';
-                    }}
-                  />
-                </Link>
+        <div className="four-col-grid" data-slot="latest-news-grid">
+          {latestStories.map((story) => (
+            <article key={story.id} className="news-card-v" data-slot="news-card">
+              <Link
+                to={story.url || '/latest-news'}
+                className="card-img-wrap"
+                title={story.headline}
+                aria-label={story.headline}
+              >
+                <img
+                  src={story.imageUrl}
+                  alt={story.headline}
+                  loading="lazy"
+                  onError={(event) => {
+                    event.currentTarget.src = '/assets/placeholder.svg';
+                  }}
+                />
+              </Link>
 
-                <div className="card-v-body">
-                  <span className="card-badge-pill">{story.section}</span>
+              <div className="card-v-body">
+                <span className="card-badge-pill">{story.section}</span>
 
-                  <h3 className="card-v-title">
-                    <Link to={story.url || '/latest-news'}>{story.headline}</Link>
-                  </h3>
+                <h3 className="card-v-title">
+                  <Link to={story.url || '/latest-news'}>{story.headline}</Link>
+                </h3>
 
-                  <div className="card-meta">
-                    <span className="card-author">{story.author}</span>
-                    <span>•</span>
-                    <span className="card-time">{story.time}</span>
-                  </div>
+                <div className="card-meta">
+                  <span className="card-author">{story.author}</span>
+                  <span>•</span>
+                  <span className="card-time">{story.time}</span>
                 </div>
-              </article>
-            ))}
-          </div>
-        )}
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

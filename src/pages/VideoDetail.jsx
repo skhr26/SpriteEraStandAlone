@@ -49,10 +49,13 @@ export default function Videodetail() {
     const [isPlaying, setIsPlaying] = useState(false);
 
     const { data: articleResponse, loading: articleLoading, error: articleError, refetch: refetchArticle } = useApiQuery(
-        (opts) => newsApi.getArticleDetail({ slug: id || 'live', type: 'cricket' }, opts),
+        (opts) => newsApi.getArticlePage({ slug: id || 'live', type: 'cricket' }, opts),
         [id]
     );
-    const { data: viralResponse } = useApiQuery(newsApi.getViralSection, []);
+    const { data: viralResponse } = useApiQuery(
+        (opts) => (id && String(id).startsWith('viral') ? newsApi.getContentCategory('viral', opts) : Promise.resolve([])),
+        [id]
+    );
 
     const baseArticle = articleResponse?.article;
     const relatedArticles = articleResponse?.relatedArticles || [];

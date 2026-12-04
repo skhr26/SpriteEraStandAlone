@@ -47,10 +47,10 @@ export default function CricketArticlePage() {
   const isCricket = !isAstro && (category === 'cricket' || category === 'sports' || location.pathname.includes('/sports') || location.pathname.includes('/cricket') || (!category && !stateSlug));
 
   const articleType = isAstro ? 'astro' : 'cricket';
-  const articleSlug = slug || 'live';
+  const articleSlug = slug || category || 'live';
 
   const { data, loading, error, refetch } = useApiQuery(
-    (opts) => newsApi.getArticleDetail({ slug: articleSlug, type: articleType }, opts),
+    (opts) => newsApi.getArticlePage({ slug: articleSlug, type: articleType }, opts),
     [articleSlug, articleType]
   );
 

@@ -11,7 +11,7 @@ export default function SocialRedirect() {
     if (!platform) return;
 
     newsApi
-      .getSocialPlatform(platform)
+      .getSocialPage(platform)
       .then((data) => {
         if (!active) return;
         const targetUrl = data?.url || data?.fallbackUrl;

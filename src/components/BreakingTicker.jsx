@@ -1,8 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Marquee from 'react-fast-marquee';
-import newsApi from '../api/newsApi';
-import { useApiQuery } from '../hooks/useApiQuery';
 
 function getTickerLink(text) {
   if (text.includes("दरगाह-राघोपुर")) return "/state/bihar/patna-raghopur-bidupur-6-lane-bridge-features";
@@ -13,13 +11,8 @@ function getTickerLink(text) {
   return "/latest-news";
 }
 
-export default function BreakingTicker() {
+export default function BreakingTicker({ breakingNewsTicker = [], leaderboardAd }) {
   const location = useLocation();
-  const { data: navData } = useApiQuery(newsApi.getNavigation, []);
-  const { data: adsData } = useApiQuery(newsApi.getAds, []);
-
-  const breakingNewsTicker = navData?.breakingNewsTicker || [];
-  const leaderboardAd = adsData?.leaderboard;
 
   const isWebStoriesListing = location.pathname.includes('web-stories') ||
                               location.pathname.includes('webstories') ||

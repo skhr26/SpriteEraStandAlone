@@ -31,7 +31,7 @@ function ShareButtons({ className = '' }) {
 export default function NewsDetail() {
   const { slug } = useParams();
   const { data, loading, error, refetch } = useApiQuery(
-    (opts) => newsApi.getArticleDetail({ slug: slug || 'live', type: 'cricket' }, opts),
+    (opts) => newsApi.getArticlePage({ slug: slug || 'live', type: 'cricket' }, opts),
     [slug]
   );
 

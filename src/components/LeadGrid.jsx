@@ -1,20 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import MahtariAd from './MahtariAd';
-import SectionStatus from './SectionStatus';
-import newsApi from '../api/newsApi';
-import { useApiQuery } from '../hooks/useApiQuery';
 
-export default function LeadGrid() {
-  const { data, loading, error, refetch } = useApiQuery(newsApi.getLeadSection, []);
-
-  if (loading || error || !data?.heroLeadStory) {
-    return (
-      <section className="lead-section-wrapper" aria-label="Lead News Stories">
-        <SectionStatus loading={loading} error={error} onRetry={refetch} label="मुख्य समाचार" />
-      </section>
-    );
-  }
+export default function LeadGrid({ data, mahtariAd }) {
+  if (!data?.heroLeadStory) return null;
 
   const {
     heroLeadStory,
@@ -108,7 +97,7 @@ export default function LeadGrid() {
 
             {/* Sponsored Mahtari Vandan Ad */}
             <div className="col3-ad-container">
-              <MahtariAd />
+              <MahtariAd ad={mahtariAd} />
             </div>
 
             {/* 3 Compact Stories (Title LEFT, Thumb RIGHT) */}

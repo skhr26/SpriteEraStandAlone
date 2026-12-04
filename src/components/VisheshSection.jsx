@@ -1,12 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import SectionStatus from './SectionStatus';
-import newsApi from '../api/newsApi';
-import { useApiQuery } from '../hooks/useApiQuery';
 
-export default function VisheshSection() {
-  const { data, loading, error, refetch } = useApiQuery(newsApi.getVisheshSection, []);
-  const visheshData = Array.isArray(data) ? data : [];
+export default function VisheshSection({ items = [] }) {
+  const visheshData = Array.isArray(items) ? items : [];
 
   return (
     <section className="vishesh-section" aria-label="नवभारत विशेष">
@@ -26,33 +22,29 @@ export default function VisheshSection() {
           </Link>
         </div>
 
-        {(loading || error) ? (
-          <SectionStatus loading={loading} error={error} onRetry={refetch} label="नवभारत विशेष" />
-        ) : (
-          /* 4 Cards Grid */
-          <div className="vishesh-grid-4col">
-            {visheshData.map((item) => (
-              <article key={item.id} className="vishesh-card">
-                <Link to={item.url || '/latest-news'} className="vishesh-img-link">
-                  <div className="vishesh-img-wrap">
-                    <img
-                      src={item.imageUrl}
-                      alt={item.title}
-                      loading="lazy"
-                      onError={(e) => { e.currentTarget.src = '/assets/placeholder.svg'; }}
-                    />
-                  </div>
-                </Link>
-                <div className="vishesh-body">
-                  <h3 className="vishesh-title">
-                    <Link to={item.url || '/latest-news'}>{item.title}</Link>
-                  </h3>
-                  <div className="vishesh-time">{item.time}</div>
+        {/* 4 Cards Grid */}
+        <div className="vishesh-grid-4col">
+          {visheshData.map((item) => (
+            <article key={item.id} className="vishesh-card">
+              <Link to={item.url || '/latest-news'} className="vishesh-img-link">
+                <div className="vishesh-img-wrap">
+                  <img
+                    src={item.imageUrl}
+                    alt={item.title}
+                    loading="lazy"
+                    onError={(e) => { e.currentTarget.src = '/assets/placeholder.svg'; }}
+                  />
                 </div>
-              </article>
-            ))}
-          </div>
-        )}
+              </Link>
+              <div className="vishesh-body">
+                <h3 className="vishesh-title">
+                  <Link to={item.url || '/latest-news'}>{item.title}</Link>
+                </h3>
+                <div className="vishesh-time">{item.time}</div>
+              </div>
+            </article>
+          ))}
+        </div>
 
       </div>
     </section>

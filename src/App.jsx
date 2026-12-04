@@ -14,6 +14,8 @@ import { pathToCategory } from './data/routeMap';
 import Videodetail from './pages/VideoDetail';
 import SocialRedirect from './pages/SocialRedirect';
 import PhotoDetail from './pages/PhotoDetail';
+import newsApi from './api/newsApi';
+import { useApiQuery } from './hooks/useApiQuery';
 
 const WEB_STORY_LISTING_PATHS = new Set(['/ampstories/web-stories', '/web-stories', '/webstories', '/aurpadho-webstories', '/aurpadhowebstories']);
 const WEB_STORY_PLAYER_PREFIXES = ['/ampstories/', '/web-story/', '/webstory/', '/web-stories/player/', '/webstories/player/', '/webstories/view/'];
@@ -53,6 +55,8 @@ export default function App() {
   const isWebStoriesListing = WEB_STORY_LISTING_PATHS.has(currentPath);
   const isStoryPlayer = !isWebStoriesListing && WEB_STORY_PLAYER_PREFIXES.some((prefix) => location.pathname.startsWith(prefix));
 
+  const { data: layoutData } = useApiQuery(newsApi.getLayoutPage, []);
+
   useEffect(() => {
     document.body.classList.toggle('dark-mode', darkMode);
     localStorage.setItem('navbharat_theme', darkMode ? 'dark' : 'light');
@@ -61,9 +65,22 @@ export default function App() {
   return (
     <div className="app-container">
       <ScrollToTop />
-      {!isStoryPlayer && <Header darkMode={darkMode} setDarkMode={setDarkMode} />}
+      {!isStoryPlayer && (
+        <Header
+          darkMode={darkMode}
+          setDarkMode={setDarkMode}
+          navCategories={layoutData?.navCategories}
+          moreMenuItems={layoutData?.moreMenuItems}
+          socialLinks={layoutData?.socialLinks}
+        />
+      )}
       <main className="main-body-content">
-        {!isStoryPlayer && <BreakingTicker />}
+        {!isStoryPlayer && (
+          <BreakingTicker
+            breakingNewsTicker={layoutData?.breakingNewsTicker}
+            leaderboardAd={layoutData?.leaderboardAd}
+          />
+        )}
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/social/:platform" element={<SocialRedirect />} />
@@ -96,8 +113,13 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
-      {!isStoryPlayer && <NotificationBell />}
-      {!isStoryPlayer && <Footer />}
+      {!isStoryPlayer && <NotificationBell notifications={layoutData?.notifications} />}
+      {!isStoryPlayer && (
+        <Footer
+          footerNavSections={layoutData?.footerNavSections}
+          footerLegalLinks={layoutData?.footerLegalLinks}
+        />
+      )}
     </div>
   );
 }

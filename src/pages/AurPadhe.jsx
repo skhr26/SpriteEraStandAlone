@@ -6,7 +6,7 @@ import { useApiQuery } from '../hooks/useApiQuery';
 export default function AurPadhe({ onNavigateToHome }) {
   const [visibleCount, setVisibleCount] = useState(9);
   const { data, loading, error, refetch } = useApiQuery(
-    (opts) => newsApi.getAurPadhoFeed('news', opts),
+    (opts) => newsApi.getCategoryPage({ type: 'news' }, opts),
     []
   );
 

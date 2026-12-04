@@ -51,9 +51,10 @@ export default function AurPadhoPage() {
     pathname.includes('panchang');
 
   const feedType = isAstro ? 'astro' : 'news';
+  const activeSlug = slug || categorySlug;
   const { data, loading, error, refetch } = useApiQuery(
-    (opts) => newsApi.getAurPadhoFeed(feedType, opts),
-    [feedType]
+    (opts) => newsApi.getCategoryPage({ slug: activeSlug, type: feedType }, opts),
+    [activeSlug, feedType]
   );
 
   const leadFeatured = data?.leadFeatured;

@@ -12,8 +12,6 @@ import {
 import { FaXTwitter } from 'react-icons/fa6';
 import { SiGooglenews } from 'react-icons/si';
 import { getRouteForCategory, getCategoryFromPath } from '../data/routeMap';
-import newsApi from '../api/newsApi';
-import { useApiQuery } from '../hooks/useApiQuery';
 
 const SOCIAL_ICON_MAP = {
   x: FaXTwitter,
@@ -25,17 +23,20 @@ const SOCIAL_ICON_MAP = {
   googlenews: SiGooglenews,
 };
 
-export default function Header({ darkMode, setDarkMode, activePage, setActivePage, onNavigateToHome, onNavigateToLatest, onOpenDrawer }) {
+export default function Header({
+  darkMode,
+  setDarkMode,
+  navCategories = [],
+  moreMenuItems = [],
+  socialLinks = [],
+}) {
   const location = useLocation();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const currentCategory = getCategoryFromPath(location.pathname, searchParams.get('category'));
   const isHome = location.pathname === "/";
 
-  const { data: navData } = useApiQuery(newsApi.getNavigation, []);
-  const navCategories = navData?.navCategories || [];
-  const moreMenuItems = navData?.moreMenuItems || [];
-  const socials = (navData?.socialLinks || []).map((item) => ({
+  const socials = socialLinks.map((item) => ({
     ...item,
     href: `/social/${item.id === 'x' ? 'twitter' : item.id}`,
     Icon: SOCIAL_ICON_MAP[item.id] || FaXTwitter,
@@ -148,9 +149,7 @@ export default function Header({ darkMode, setDarkMode, activePage, setActivePag
 
           {/* Right */}
           <div className="custom-topbar-right">
-            <a href="#signin" className="custom-signin-link">
-              साइन इन
-            </a>
+
 
             <div className="custom-social-circles">
               {socials.map(({ title, href, bg, Icon, size, color, className }) => (
