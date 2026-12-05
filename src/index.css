@@ -5423,3 +5423,283 @@ body.dark-mode .ws-page-wrapper .divider {
     font-size: 14px;
   }
 }
+
+.photo-story-page {
+  color: #171717;
+  background: #fff;
+}
+
+.photo-story-container {
+  width: min(1440px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.photo-story-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 18px 0;
+  color: #777;
+  font-size: 13px;
+}
+
+.photo-story-breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.photo-story-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+  gap: 30px;
+  align-items: start;
+}
+
+.photo-story-main {
+  min-width: 0;
+}
+
+.photo-story-kicker {
+  color: #b32025;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.photo-story-title {
+  margin: 8px 0 12px;
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.25;
+}
+
+.photo-story-deck {
+  margin: 0 0 20px;
+  color: #555;
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.photo-story-hero,
+.photo-story-gallery-item {
+  margin: 0;
+}
+
+.photo-story-hero img,
+.photo-story-gallery-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+
+.photo-story-hero figcaption,
+.photo-story-gallery-item figcaption {
+  padding-top: 7px;
+  color: #666;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.photo-story-byline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.photo-story-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.photo-story-author>span:last-child {
+  display: grid;
+  gap: 3px;
+}
+
+.photo-story-author strong {
+  font-size: 14px;
+}
+
+.photo-story-author small {
+  color: #777;
+  font-size: 12px;
+}
+
+.author-avatar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #f1e7e3;
+  color: #9e2528;
+  font-weight: 700;
+}
+
+.photo-story-share {
+  display: flex;
+  gap: 7px;
+}
+
+.photo-share-button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  color: #444;
+  background: #f2f2f2;
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.photo-story-intro {
+  margin: 18px 0;
+  color: #333;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.photo-story-gallery {
+  display: grid;
+  gap: 24px;
+  padding-top: 20px;
+}
+
+.photo-story-empty {
+  padding: 18px;
+  border: 1px dashed #bbb;
+  border-radius: 6px;
+  color: #666;
+}
+
+.photo-story-sidebar {
+  position: sticky;
+  top: 16px;
+}
+
+.photo-story-sidebar h2 {
+  margin: 0 0 18px;
+  font-size: 30px;
+  line-height: 1.3;
+}
+
+.photo-related-card {
+  display: grid;
+  grid-template-columns: minmax(120px, 42%) minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  margin: 0 0 16px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.photo-related-card img,
+.photo-related-placeholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.55;
+  border-radius: 5px;
+  object-fit: cover;
+  background: #eee;
+}
+
+.photo-related-placeholder {
+  display: grid;
+  place-items: center;
+  color: #888;
+  font-size: 13px;
+}
+
+.photo-related-copy {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.photo-related-copy strong {
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.photo-related-copy small {
+  color: #777;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.photo-related-card:hover .photo-related-copy strong {
+  color: #a51f25;
+}
+
+.photo-story-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 18px 0;
+}
+
+.photo-story-tags a {
+  color: #a51f25;
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .photo-story-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .photo-story-sidebar {
+    position: static;
+  }
+
+  .photo-story-sidebar h2 {
+    font-size: 26px;
+  }
+
+  .photo-related-card {
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .photo-story-container {
+    width: min(100% - 28px, 680px);
+  }
+
+  .photo-story-title {
+    font-size: 27px;
+  }
+
+  .photo-story-deck {
+    font-size: 16px;
+  }
+
+  .photo-story-byline {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .photo-story-sidebar h2 {
+    font-size: 24px;
+  }
+
+  .photo-related-card {
+    grid-template-columns: 38% minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .photo-related-copy strong {
+    font-size: 15px;
+  }
+
+  .photo-related-copy small {
+    font-size: 12px;
+  }
+}
